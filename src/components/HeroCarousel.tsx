@@ -38,7 +38,9 @@ function isSlideScheduled(slide: HeroSlide): boolean {
 function HeroEmptyState() {
   return (
     <section className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/10 via-card to-card px-6 py-12 sm:px-12 sm:py-16">
-      <div className="mx-auto max-w-3xl text-center">
+      <img src="https://images.unsplash.com/photo-1503694978374-8a2fa686963a?auto=format&fit=crop&w=1600&q=70" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-background/85 via-background/70 to-background/85" />
+      <div className="relative z-10 mx-auto max-w-3xl text-center">
         <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
           <Sparkles className="h-3.5 w-3.5" />
           Nairobi printing, delivered countrywide
