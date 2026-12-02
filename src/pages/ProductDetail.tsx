@@ -784,15 +784,6 @@ export default function ProductDetail() {
 
               <Separator />
 
-              {/* Seller Info */}
-              <div className="text-sm space-y-1">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Sold by</span>
-                  <span className="text-primary hover:underline cursor-pointer">
-                    Techify Printers
-                  </span>
-                </div>
-              </div>
 
               {/* Warranty */}
               {product.warranty_info && (
@@ -806,26 +797,6 @@ export default function ProductDetail() {
               )}
 
               {/* Trust Badges */}
-              <div className="grid grid-cols-3 gap-2 pt-2">
-                <div className="flex flex-col items-center text-center">
-                  <RefreshCcw className="h-5 w-5 text-muted-foreground mb-1" />
-                  <span className="text-xs text-muted-foreground">
-                    Free design proof
-                  </span>
-                </div>
-                <div className="flex flex-col items-center text-center">
-                  <Shield className="h-5 w-5 text-muted-foreground mb-1" />
-                  <span className="text-xs text-muted-foreground">
-                    Secure Payment
-                  </span>
-                </div>
-                <div className="flex flex-col items-center text-center">
-                  <CheckCircle2 className="h-5 w-5 text-muted-foreground mb-1" />
-                  <span className="text-xs text-muted-foreground">
-                    Trusted printer
-                  </span>
-                </div>
-              </div>
             </Card>
           </div>
         </div>
