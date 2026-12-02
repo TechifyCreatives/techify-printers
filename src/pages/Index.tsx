@@ -73,19 +73,19 @@ const HOME_JSON_LD = [buildHomeFaqSchema()];
 
 const HOME_SECTION_DEFINITIONS = [
   {
-    ctaLabel: "View All Refurbished Laptops",
-    slug: "refurbished-laptops",
-    title: "Refurbished Laptops",
+    ctaLabel: "View all business cards",
+    slug: "business-cards",
+    title: "Business Cards",
   },
   {
     ctaLabel: "View All Banners",
     slug: "banners",
-    title: "Printers & Scanners",
+    title: "Banners & Displays",
   },
   {
-    ctaLabel: "View All Accessories",
+    ctaLabel: "View all stationery",
     slug: "stationery",
-    title: "Accessories",
+    title: "Stationery",
   },
 ] as const;
 
@@ -332,33 +332,33 @@ export default function Index() {
   ];
 
   const laptopsSection = homepageSections[0] || {
-    ctaLabel: "View All Refurbished Laptops",
-    href: getCategoryPath("refurbished-laptops"),
+    ctaLabel: "View all business cards",
+    href: getCategoryPath("business-cards"),
     products: [],
-    title: "Refurbished Laptops",
+    title: "Business Cards",
   };
 
   const printersSection = homepageSections[1] || {
     ctaLabel: "View All Banners",
     href: getCategoryPath("printers"),
     products: [],
-    title: "Printers & Scanners",
+    title: "Banners & Displays",
   };
 
   const accessoriesSection = homepageSections[2] || {
-    ctaLabel: "View All Accessories",
+    ctaLabel: "View all stationery",
     href: getCategoryPath("accessories"),
     products: [],
-    title: "Accessories",
+    title: "Stationery",
   };
 
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Laptops Price in Kenya | Refurbished, New & Gaming Laptops, Printers"
-        description="Buy refurbished ex-UK laptops, new and gaming laptops, printers and computer accessories at the best prices in Kenya. HP EliteBook, Lenovo ThinkPad, Dell Latitude, MacBook. Pay with M-Pesa, order on WhatsApp, delivery to all 47 counties."
+        title="Printing Services in Nairobi Kenya | Business Cards, Banners, Large Format & Branding | Techify Printers"
+        description="Techify Printers is a printing company in Nairobi, Kenya for business cards, flyers, brochures, large format banners, signage, branded apparel and t-shirts, stickers, vehicle branding, stationery and promotional items. Fast turnaround with same day digital printing. Pay with M-Pesa, order on WhatsApp, delivery to all 47 counties."
         jsonLd={HOME_JSON_LD}
-        keywords="laptops price in Kenya, refurbished laptops Kenya, ex-UK laptops Nairobi, used laptops Kenya, HP EliteBook price in Kenya, Lenovo ThinkPad price in Kenya, Dell Latitude Kenya, MacBook price in Kenya, gaming laptops Kenya, new laptops Kenya, student laptops Kenya, laptops under 20000 Kenya, printers price in Kenya, Epson EcoTank Kenya, HP LaserJet Kenya, computer accessories Kenya, laptop shop Nairobi, Techify Store Africa"
+        keywords="printing services Kenya, printing company Nairobi, print shop Nairobi, large format printing Kenya, business cards printing Nairobi, banner printing Kenya, PVC banners Kenya, roll up banners, flyers and brochures printing, digital printing Nairobi, offset printing Kenya, t-shirt printing Nairobi, branded apparel Kenya, screen printing Nairobi, sticker printing Kenya, vehicle branding Kenya, signage Nairobi, 3D signs Kenya, promotional items Kenya, corporate gifts Kenya, letterheads and receipt books, company profile printing, same day printing Nairobi, Techify Printers"
       />
       <Navbar />
 
