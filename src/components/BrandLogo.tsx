@@ -10,7 +10,7 @@ type BrandLogoProps = {
 // Two versions of the logo: dark lettering for light mode, white lettering for dark mode.
 // Both have a transparent background.
 export function BrandLogo({
-  alt = "Techify Store Africa",
+  alt = "Techify Printers",
   className,
   imageClassName,
   loading = "eager",
