@@ -73,19 +73,19 @@ const HOME_JSON_LD = [buildHomeFaqSchema()];
 
 const HOME_SECTION_DEFINITIONS = [
   {
-    ctaLabel: "View All Refurbished Laptops",
-    slug: "refurbished-laptops",
-    title: "Refurbished Laptops",
+    ctaLabel: "View All Business Cards",
+    slug: "business-cards",
+    title: "Business Cards",
   },
   {
     ctaLabel: "View All Printers",
     slug: "printers",
-    title: "Printers & Scanners",
+    title: "Banners",
   },
   {
-    ctaLabel: "View All Accessories",
+    ctaLabel: "View All Stationery",
     slug: "accessories",
-    title: "Accessories",
+    title: "Stationery",
   },
 ] as const;
 
@@ -205,7 +205,7 @@ export default function Index() {
         throw error;
       }
 
-      // Only the store categories (Laptops, Printers & Scanners, Accessories).
+      // Only the store categories (Laptops, Banners, Stationery).
       const categoryRecords = ((categoryData || []) as CategoryRecord[]).filter((record) =>
         Boolean(resolveCategory(record.name)),
       );
@@ -332,33 +332,33 @@ export default function Index() {
   ];
 
   const laptopsSection = homepageSections[0] || {
-    ctaLabel: "View All Refurbished Laptops",
-    href: getCategoryPath("refurbished-laptops"),
+    ctaLabel: "View All Business Cards",
+    href: getCategoryPath("business-cards"),
     products: [],
-    title: "Refurbished Laptops",
+    title: "Business Cards",
   };
 
   const printersSection = homepageSections[1] || {
     ctaLabel: "View All Printers",
     href: getCategoryPath("printers"),
     products: [],
-    title: "Printers & Scanners",
+    title: "Banners",
   };
 
   const accessoriesSection = homepageSections[2] || {
-    ctaLabel: "View All Accessories",
+    ctaLabel: "View All Stationery",
     href: getCategoryPath("accessories"),
     products: [],
-    title: "Accessories",
+    title: "Stationery",
   };
 
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Laptops Price in Kenya | Refurbished, New & Gaming Laptops, Printers"
+        title="Laptops Price in Kenya | Refurbished, New & Flyers, Printers"
         description="Buy refurbished ex-UK laptops, new and gaming laptops, printers and computer accessories at the best prices in Kenya. HP EliteBook, Lenovo ThinkPad, Dell Latitude, MacBook. Pay with M-Pesa, order on WhatsApp, delivery to all 47 counties."
         jsonLd={HOME_JSON_LD}
-        keywords="laptops price in Kenya, refurbished laptops Kenya, ex-UK laptops Nairobi, used laptops Kenya, HP EliteBook price in Kenya, Lenovo ThinkPad price in Kenya, Dell Latitude Kenya, MacBook price in Kenya, gaming laptops Kenya, new laptops Kenya, student laptops Kenya, laptops under 20000 Kenya, printers price in Kenya, Epson EcoTank Kenya, HP LaserJet Kenya, computer accessories Kenya, laptop shop Nairobi, Techify Store Africa"
+        keywords="laptops price in Kenya, refurbished laptops Kenya, ex-UK laptops Nairobi, used laptops Kenya, HP EliteBook price in Kenya, Lenovo ThinkPad price in Kenya, Dell Latitude Kenya, MacBook price in Kenya, gaming laptops Kenya, new laptops Kenya, student laptops Kenya, laptops under 20000 Kenya, printers price in Kenya, Epson EcoTank Kenya, HP LaserJet Kenya, computer accessories Kenya, laptop shop Nairobi, Techify Printers"
       />
       <Navbar />
 
