@@ -180,7 +180,7 @@ Run these SQL scripts **in order** in your Supabase SQL Editor:
 | Table                | Purpose                                      |
 |----------------------|----------------------------------------------|
 | `products`           | Product catalogue                            |
-| `categories`         | Product categories (hierarchical)            |
+| `categories`         | Product categories (hierarchical)            | 
 | `brands`             | Product brands                               |
 | `orders`             | Customer orders with payment state           |
 | `order_items`        | Line items per order                         |
