@@ -804,68 +804,6 @@ export default function ProductDetail() {
         {/* Product Details Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {/* Technical Specifications */}
-          <Card className="p-6">
-            <h2 className="text-xl font-semibold mb-4">Print specifications</h2>
-            <div className="space-y-0">
-              <div className="grid grid-cols-2 py-3 border-b">
-                <span className="font-medium text-muted-foreground">Brand</span>
-                <span>{product.brand || "N/A"}</span>
-              </div>
-              {product.model_name && (
-                <div className="grid grid-cols-2 py-3 border-b">
-                  <span className="font-medium text-muted-foreground">
-                    Model Name
-                  </span>
-                  <span>{product.model_name}</span>
-                </div>
-              )}
-              {product.color && (
-                <div className="grid grid-cols-2 py-3 border-b">
-                  <span className="font-medium text-muted-foreground">
-                    Color
-                  </span>
-                  <span>{product.color}</span>
-                </div>
-              )}
-              <div className="grid grid-cols-2 py-3 border-b">
-                <span className="font-medium text-muted-foreground">
-                  Category
-                </span>
-                <span>{categoryName || "N/A"}</span>
-              </div>
-              {/* Dynamic Specifications */}
-              {specificationEntries.length > 0 && (
-                <>
-                  {specificationEntries.map((specification, index) => (
-                    <div key={`${specification.key}-${index}`} className="grid grid-cols-2 py-3 border-b">
-                      <span className="font-medium text-muted-foreground">{specification.key}</span>
-                      <span>{specification.value}</span>
-                    </div>
-                  ))}
-                </>
-              )}
-              {product.warranty_info && (
-                <div className="grid grid-cols-2 py-3 border-b">
-                  <span className="font-medium text-muted-foreground">Warranty</span>
-                  <span>{product.warranty_info}</span>
-                </div>
-              )}
-              <div className="grid grid-cols-2 py-3 border-b">
-                <span className="font-medium text-muted-foreground">
-                  Condition
-                </span>
-                <span>{productCondition}</span>
-              </div>
-              <div className="grid grid-cols-2 py-3">
-                <span className="font-medium text-muted-foreground">
-                  Availability
-                </span>
-                <span>
-                  {finalStock > 0 ? `${finalStock} in stock` : "Out of stock"}
-                </span>
-              </div>
-            </div>
-          </Card>
 
           {/* Product Description */}
           <Card className="p-6">
