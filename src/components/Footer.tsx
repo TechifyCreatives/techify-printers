@@ -128,14 +128,6 @@ export function Footer() {
                   Help & Support
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/repairs"
-                  className="text-muted-foreground hover:text-primary"
-                >
-                  Repair Services
-                </Link>
-              </li>
             </ul>
           </div>
 
