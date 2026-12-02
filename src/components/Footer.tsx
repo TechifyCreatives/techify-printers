@@ -24,8 +24,8 @@ export function Footer() {
             </Link>
             <div className="mb-4 space-y-3">
               <p className="text-muted-foreground">
-                At Techify Store Africa, we are passionate about connecting
-                people with technology that works. Based in Africa and built
+                At Techify Printers, we are passionate about connecting
+                people with quality printing and branding. Based in Africa and built
                 for Africa.
               </p>
               <p className="text-sm font-semibold text-primary">
@@ -178,10 +178,10 @@ export function Footer() {
               <li className="flex items-center">
                 <Mail className="h-5 w-5 mr-2 text-primary" />
                 <a
-                  href="mailto:sales@techifystore.africa"
+                  href="mailto:sales@techifyprinters.co.ke"
                   className="text-muted-foreground hover:text-primary"
                 >
-                  sales@techifystore.africa
+                  sales@techifyprinters.co.ke
                 </a>
               </li>
             </ul>
@@ -190,7 +190,7 @@ export function Footer() {
 
         <div className="border-t mt-12 pt-8 text-center">
           <p className="text-muted-foreground">
-            &copy; {new Date().getFullYear()} Techify Store Africa. All rights
+            &copy; {new Date().getFullYear()} Techify Printers. All rights
             reserved.
           </p>
         </div>
