@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import { SEO } from "@/components/SEO";
 import { ProductVariantSelector } from "@/components/product/ProductVariantSelector";
 import { CustomersAlsoViewed } from "@/components/product/CustomersAlsoViewed";
+import { PrintOrderPanel } from "@/components/product/PrintOrderPanel";
 import { PRODUCT_GRID_CLASS, ProductCard } from "@/components/ProductCard";
 import { ImageZoom } from "@/components/product/ImageZoom";
 import { useWishlist } from "@/hooks/useWishlist";
@@ -385,7 +386,7 @@ export default function ProductDetail() {
             ? product.description.replace(/\s+/g, " ").slice(0, 110).trim() + "..."
             : "Genuine, tested and with warranty."
         } Pay with M-Pesa, delivery to all 47 counties.`}
-        keywords={`${product.name} price in Kenya, buy ${product.name} Nairobi, ${product.brand ? `${product.brand} laptops Kenya, ${product.brand} price in Kenya, ` : ""}Techify Store Africa`}
+        keywords={`${product.name} price in Kenya, buy ${product.name} Nairobi, ${product.brand ? `${product.brand} laptops Kenya, ${product.brand} price in Kenya, ` : ""}Techify Printers Africa`}
         ogImage={product.images?.[0]}
         ogType="product"
         canonical={`https://www.techifystore.africa/products/${product.id}`}
@@ -785,7 +786,7 @@ export default function ProductDetail() {
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Sold by</span>
                   <span className="text-primary hover:underline cursor-pointer">
-                    Techify Store
+                    Techify Printers
                   </span>
                 </div>
               </div>
@@ -806,7 +807,7 @@ export default function ProductDetail() {
                 <div className="flex flex-col items-center text-center">
                   <RefreshCcw className="h-5 w-5 text-muted-foreground mb-1" />
                   <span className="text-xs text-muted-foreground">
-                    14 Days Return
+                    Free design proof
                   </span>
                 </div>
                 <div className="flex flex-col items-center text-center">
@@ -818,7 +819,7 @@ export default function ProductDetail() {
                 <div className="flex flex-col items-center text-center">
                   <CheckCircle2 className="h-5 w-5 text-muted-foreground mb-1" />
                   <span className="text-xs text-muted-foreground">
-                    Verified Seller
+                    Trusted printer
                   </span>
                 </div>
               </div>
@@ -830,7 +831,7 @@ export default function ProductDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {/* Technical Specifications */}
           <Card className="p-6">
-            <h2 className="text-xl font-semibold mb-4">Technical Details</h2>
+            <h2 className="text-xl font-semibold mb-4">Print specifications</h2>
             <div className="space-y-0">
               <div className="grid grid-cols-2 py-3 border-b">
                 <span className="font-medium text-muted-foreground">Brand</span>
@@ -918,6 +919,9 @@ export default function ProductDetail() {
             )}
           </Card>
         </div>
+
+        {/* Print order configurator */}
+        <PrintOrderPanel product={product} />
 
         {/* Customers Also Viewed */}
         <CustomersAlsoViewed
