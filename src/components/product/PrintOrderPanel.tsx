@@ -37,7 +37,14 @@ function specGroups(nameRaw: string): Group[] {
     { key: "Paper", options: ["150gsm", "200gsm", "Photo"] },
     { key: "Lamination", options: ["None", "Matte", "Gloss"] },
   ];
-  if (has(/t.?shirt|polo|hoodie|jersey|apparel|cap|uniform|dust coat|reflector/)) return [
+  if (has(/reflector|jacket|\bvest\b|dust coat|overall|safety wear|hi.?vis/)) return [
+    { key: "Pockets", options: ["With pockets", "Without pockets"] },
+    { key: "Size", options: ["S", "M", "L", "XL", "XXL"] },
+    { key: "Colour", options: ["Orange", "Lime yellow", "Navy", "Custom"] },
+    { key: "Safety class", options: ["Class 2", "Class 3"] },
+    { key: "Branding", options: ["Screen print", "Heat transfer", "Embroidery"] },
+  ];
+  if (has(/t.?shirt|polo|hoodie|jersey|apparel|cap|uniform/)) return [
     { key: "Garment", options: ["T-shirt", "Polo", "Hoodie", "Cap"] },
     { key: "Size", options: ["S", "M", "L", "XL", "XXL"] },
     { key: "Colour", options: ["White", "Black", "Navy", "Red", "Custom"] },
