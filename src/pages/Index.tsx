@@ -355,7 +355,7 @@ export default function Index() {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Printing Services in Nairobi Kenya | Business Cards, Banners, Large Format & Branding | Techify Printers"
+        title="Printing Services in Nairobi Kenya | Business Cards, Banners, Large Format & Branding"
         description="Techify Printers is a printing company in Nairobi, Kenya for business cards, flyers, brochures, large format banners, signage, branded apparel and t-shirts, stickers, vehicle branding, stationery and promotional items. Fast turnaround with same day digital printing. Pay with M-Pesa, order on WhatsApp, delivery to all 47 counties."
         jsonLd={HOME_JSON_LD}
         keywords="printing services Kenya, printing company Nairobi, print shop Nairobi, large format printing Kenya, business cards printing Nairobi, banner printing Kenya, PVC banners Kenya, roll up banners, flyers and brochures printing, digital printing Nairobi, offset printing Kenya, t-shirt printing Nairobi, branded apparel Kenya, screen printing Nairobi, sticker printing Kenya, vehicle branding Kenya, signage Nairobi, 3D signs Kenya, promotional items Kenya, corporate gifts Kenya, letterheads and receipt books, company profile printing, same day printing Nairobi, Techify Printers"
