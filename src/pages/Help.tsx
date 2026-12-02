@@ -14,8 +14,8 @@ const channels = [
   {
     icon: Mail,
     label: "Email",
-    value: "support@techifystore.africa",
-    href: "mailto:support@techifystore.africa",
+    value: "sales@techifyprinters.co.ke",
+    href: "mailto:sales@techifyprinters.co.ke",
   },
   {
     icon: Phone,
@@ -44,16 +44,16 @@ const faqs = [
     a: "Cancellations may be accepted if the order has not yet been dispatched. Contact us as soon as possible. Once an item has shipped, our return policy will apply.",
   },
   {
-    q: "Do you offer repair services?",
-    a: "Yes. We repair laptops and printers, and upgrade RAM, SSDs and batteries. Book a repair on our Repairs page or WhatsApp us for a quote.",
+    q: "Do you help with design?",
+    a: "Yes. Our in house design team can create or finish your artwork before printing. Send us your text and logo and we will prepare a proof for your approval, or WhatsApp us for a quote.",
   },
   {
     q: "What if my product arrives damaged?",
     a: "Please take photos immediately and contact our support team within 7 days of delivery. We will resolve the issue as quickly as possible.",
   },
   {
-    q: "Do you offer warranties?",
-    a: "Warranty terms vary by product and brand. Details are provided on individual product listings. For further clarification, contact our support team.",
+    q: "What if there is a misprint?",
+    a: "We always share a proof for your approval before printing. If we make a printing error on our side, we reprint your job at no charge. For further clarification, contact our support team.",
   },
 ];
 
@@ -61,8 +61,8 @@ const Help = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="Help & Support | Techify Store Africa"
-        description="Get in touch with Techify Store Africa. Find answers to FAQs about payments, orders, repairs, warranties, and more."
+        title="Help & Support | Techify Printers"
+        description="Get in touch with Techify Printers. Find answers to FAQs about payments, orders, artwork, printing and delivery."
         canonical="/help"
       />
       <Navbar />
@@ -73,7 +73,7 @@ const Help = () => {
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">Support</p>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">We Are Here to Help</h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              At Techify Store Africa, we believe great service does not end at checkout. Whether you have
+              At Techify Printers, we believe great service does not end at checkout. Whether you have
               a question before buying, need help tracking your order, or require technical support — our
               team is ready to assist.
             </p>
