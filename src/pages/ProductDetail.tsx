@@ -629,6 +629,9 @@ export default function ProductDetail() {
               onImageChange={handleVariantImageChange}
             />
 
+            {/* Print order configurator */}
+            <PrintOrderPanel product={product} />
+
             <Separator />
 
             {/* Key Features */}
@@ -919,9 +922,6 @@ export default function ProductDetail() {
             )}
           </Card>
         </div>
-
-        {/* Print order configurator */}
-        <PrintOrderPanel product={product} />
 
         {/* Customers Also Viewed */}
         <CustomersAlsoViewed
