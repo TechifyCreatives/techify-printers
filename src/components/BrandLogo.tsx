@@ -7,30 +7,14 @@ type BrandLogoProps = {
   loading?: "eager" | "lazy";
 };
 
-// Two versions of the logo: dark lettering for light mode, white lettering for dark mode.
-// Both have a transparent background.
-export function BrandLogo({
-  alt = "Techify Printers",
-  className,
-  imageClassName,
-  loading = "eager",
-}: BrandLogoProps) {
+// Text wordmark: "Techify" with "Printers KE" stacked below in the brand accent.
+export function BrandLogo({ alt = "Techify Printers", className }: BrandLogoProps) {
   return (
-    <div className={cn("inline-flex items-center", className)}>
-      <img
-        src="/brand/techify-logo.png"
-        alt={alt}
-        loading={loading}
-        decoding="async"
-        className={cn("h-14 w-auto object-contain dark:hidden", imageClassName)}
-      />
-      <img
-        src="/brand/techify-logo-dark.png"
-        alt={alt}
-        loading={loading}
-        decoding="async"
-        className={cn("hidden h-14 w-auto object-contain dark:block", imageClassName)}
-      />
+    <div className={cn("inline-flex flex-col leading-none", className)} aria-label={alt}>
+      <span className="text-2xl font-extrabold tracking-tight">Techify</span>
+      <span className="mt-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.25em] text-[hsl(var(--secondary))]">
+        Printers KE
+      </span>
     </div>
   );
 }
