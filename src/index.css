@@ -17,18 +17,18 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 13%;
 
-    --primary: 357 67% 31%;
+    --primary: 214 80% 34%;
     --primary-foreground: 0 0% 100%;
 
-    --primary-hover: 357 67% 26%;
+    --primary-hover: 214 80% 28%;
 
-    --secondary: 25 100% 50%;
+    --secondary: 25 95% 53%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 45%;
 
-    --accent: 45 98% 51%;
+    --accent: 214 60% 95%;
     --accent-foreground: 0 0% 13%;
 
     --destructive: 0 84% 60%;
@@ -36,13 +36,13 @@ All colors MUST be HSL.
 
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 357 67% 31%;
+    --ring: 214 80% 34%;
 
     --radius: 0.5rem;
 
-    --gradient-primary: linear-gradient(135deg, hsl(357 67% 31%), hsl(357 61% 42%));
-    --gradient-secondary: linear-gradient(135deg, hsl(357 61% 42%), hsl(25 85% 54%));
-    --gradient-hero: linear-gradient(135deg, hsl(357 67% 24%), hsl(357 61% 38%));
+    --gradient-primary: linear-gradient(135deg, hsl(214 80% 34%), hsl(214 70% 45%));
+    --gradient-secondary: linear-gradient(135deg, hsl(214 70% 45%), hsl(25 85% 54%));
+    --gradient-hero: linear-gradient(135deg, hsl(214 85% 26%), hsl(214 72% 40%));
     
     --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
     --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
@@ -54,12 +54,12 @@ All colors MUST be HSL.
     
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 0 0% 13%;
-    --sidebar-primary: 357 67% 31%;
+    --sidebar-primary: 214 80% 34%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 96%;
     --sidebar-accent-foreground: 0 0% 13%;
     --sidebar-border: 0 0% 90%;
-    --sidebar-ring: 357 67% 31%;
+    --sidebar-ring: 214 80% 34%;
   }
 
   .dark {
@@ -72,39 +72,39 @@ All colors MUST be HSL.
     --popover: 0 0% 10%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 357 63% 42%;
+    --primary: 214 82% 56%;
     --primary-foreground: 0 0% 100%;
 
-    --primary-hover: 357 63% 36%;
+    --primary-hover: 214 82% 48%;
 
-    --secondary: 25 100% 55%;
+    --secondary: 25 95% 56%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 65%;
 
-    --accent: 45 98% 56%;
-    --accent-foreground: 0 0% 13%;
+    --accent: 214 40% 22%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 357 63% 42%;
+    --ring: 214 82% 56%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(357 63% 42%), hsl(357 58% 50%));
-    --gradient-secondary: linear-gradient(135deg, hsl(357 58% 50%), hsl(25 85% 58%));
-    --gradient-hero: linear-gradient(135deg, hsl(357 65% 32%), hsl(357 58% 44%));
+    --gradient-primary: linear-gradient(135deg, hsl(214 82% 56%), hsl(214 72% 58%));
+    --gradient-secondary: linear-gradient(135deg, hsl(214 72% 58%), hsl(25 85% 58%));
+    --gradient-hero: linear-gradient(135deg, hsl(214 85% 30%), hsl(214 72% 46%));
     
     --sidebar-background: 0 0% 10%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 357 63% 42%;
+    --sidebar-primary: 214 82% 56%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 0% 16%;
     --sidebar-accent-foreground: 0 0% 95%;
     --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 357 63% 42%;
+    --sidebar-ring: 214 82% 56%;
   }
 }
 
