@@ -27,7 +27,6 @@ import { Footer } from "@/components/Footer";
 import { SEO } from "@/components/SEO";
 import { buildCategorySchema, buildBreadcrumbSchema } from "@/lib/seo";
 import {
-  BUDGET_BANDS,
   matchesNavigationGroup,
   normalizeCatalogValue,
   resolveNavigationGroup,
@@ -468,46 +467,7 @@ export default function Products() {
           ) : null}
         </div>
 
-        <div className="mb-5">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              Shop by budget
-            </p>
-            <HScroll className="-mx-4 md:mx-0" innerClassName="gap-2 px-4 pb-1 pr-12 md:flex-wrap md:overflow-visible md:px-0 md:pr-0" hint="Swipe for more">
-              {[{ label: "Any price" } as (typeof BUDGET_BANDS)[number], ...BUDGET_BANDS].map((band) => {
-                const currentMin = searchParams.get("minPrice") || "";
-                const currentMax = searchParams.get("maxPrice") || "";
-                const isActive =
-                  (band.min ? String(band.min) : "") === currentMin &&
-                  (band.max ? String(band.max) : "") === currentMax;
-                return (
-                  <button
-                    key={band.label}
-                    type="button"
-                    onClick={() => {
-                      const params = new URLSearchParams(searchParams);
-                      if (band.min) params.set("minPrice", String(band.min));
-                      else params.delete("minPrice");
-                      if (band.max) params.set("maxPrice", String(band.max));
-                      else params.delete("maxPrice");
-                      params.delete("page");
-                      setSearchParams(params);
-                    }}
-                    className={
-                      "shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors " +
-                      (isActive
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card hover:border-primary hover:text-primary")
-                    }
-                    aria-pressed={isActive}
-                  >
-                    {band.label}
-                  </button>
-                );
-              })}
-            </HScroll>
-          </div>
-
-          {brands.length > 0 && (
+        {brands.length > 0 && (
           <div className="mb-5">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               Shop by brand
