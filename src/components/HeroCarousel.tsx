@@ -8,6 +8,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
+import { SUPPORT_WHATSAPP_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
 
@@ -36,26 +37,26 @@ function isSlideScheduled(slide: HeroSlide): boolean {
 /** Graceful empty-state shown when no active hero slides exist in the database. */
 function HeroEmptyState() {
   return (
-    <div className="relative flex min-h-[300px] md:min-h-[420px] items-center justify-center overflow-hidden bg-gradient-to-br from-primary/10 via-background to-primary/5">
-      {/* decorative circles */}
-      <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
-      <div className="absolute -bottom-16 -right-16 h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
-
-      <div className="relative z-10 flex flex-col items-center gap-4 px-6 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 ring-2 ring-primary/20">
-          <Sparkles className="h-8 w-8 text-primary" />
+    <section className="relative overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/10 via-card to-card px-6 py-12 sm:px-12 sm:py-16">
+      <div className="mx-auto max-w-3xl text-center">
+        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+          <Sparkles className="h-3.5 w-3.5" />
+          Nairobi printing, delivered countrywide
+        </span>
+        <h1 className="mb-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Print anything. Look professional.</h1>
+        <p className="mx-auto mb-7 max-w-xl text-sm text-muted-foreground sm:text-base">Business cards, banners, signage, branded apparel, stickers and promotional printing. Upload your artwork, choose your options and get it fast, with same day options in Nairobi.</p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link to="/products"><Button size="lg" className="px-6">Shop all products</Button></Link>
+          <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="outline" className="px-6">Order on WhatsApp</Button></a>
         </div>
-        <div>
-          <h2 className="text-2xl font-bold md:text-3xl">Coming Soon</h2>
-          <p className="mt-2 text-sm text-muted-foreground md:text-base">
-            Exciting deals are being prepared for you.
-          </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+          <span>Same day options in Nairobi</span>
+          <span>Free design proof</span>
+          <span>Pay with M-Pesa</span>
+          <span>Delivery to all 47 counties</span>
         </div>
-        <Button asChild size="lg" className="mt-2">
-          <Link to="/products">Browse All Products</Link>
-        </Button>
       </div>
-    </div>
+    </section>
   );
 }
 
