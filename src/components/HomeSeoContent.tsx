@@ -2,49 +2,49 @@ import { Link } from "react-router-dom";
 import { getNavigationGroupPath } from "@/lib/catalog";
 import { SUPPORT_WHATSAPP_URL } from "@/lib/site";
 
-// Search phrases Kenyan shoppers use most for laptops, printers and accessories.
+// Search phrases Kenyan customers use most for printing services.
 // Each one links to a real listing on the site (good for shoppers and for Google).
 const POPULAR_SEARCHES: { label: string; to: string }[] = [
-  { label: "Refurbished laptops in Kenya", to: getNavigationGroupPath("refurbished-laptops") },
-  { label: "Ex-UK laptops", to: "/products?search=" + encodeURIComponent("EliteBook") },
-  { label: "HP EliteBook price in Kenya", to: "/products?search=" + encodeURIComponent("HP EliteBook") },
-  { label: "Lenovo ThinkPad price in Kenya", to: "/products?search=" + encodeURIComponent("ThinkPad") },
-  { label: "Dell Latitude price in Kenya", to: "/products?search=" + encodeURIComponent("Dell Latitude") },
-  { label: "HP ProBook price in Kenya", to: "/products?search=" + encodeURIComponent("ProBook") },
-  { label: "MacBook price in Kenya", to: "/products?search=" + encodeURIComponent("MacBook") },
-  { label: "Laptops under 20,000", to: "/products?maxPrice=20000" },
-  { label: "Laptops under 40,000", to: "/products?maxPrice=40000" },
-  { label: "New laptops in Kenya", to: getNavigationGroupPath("new-laptops") },
-  { label: "Gaming laptops in Kenya", to: getNavigationGroupPath("gaming-laptops") },
-  { label: "Epson EcoTank printers", to: "/products?search=" + encodeURIComponent("Epson") },
-  { label: "HP LaserJet printers", to: "/products?search=" + encodeURIComponent("LaserJet") },
-  { label: "Printers and scanners in Kenya", to: getNavigationGroupPath("printers-scanners") },
-  { label: "SSD price in Kenya", to: "/products?search=" + encodeURIComponent("SSD") },
-  { label: "Laptop chargers", to: "/products?search=" + encodeURIComponent("charger") },
-  { label: "Wireless keyboard and mouse", to: "/products?search=" + encodeURIComponent("keyboard") },
-  { label: "Computer accessories in Kenya", to: getNavigationGroupPath("accessories") },
+  { label: "Business cards in Nairobi", to: getNavigationGroupPath("business-printing") },
+  { label: "Banner printing in Kenya", to: getNavigationGroupPath("banners-signage") },
+  { label: "Roll up banners", to: "/products?search=" + encodeURIComponent("Roll Up Banner") },
+  { label: "Flyers and brochures", to: "/category/flyers" },
+  { label: "Poster printing", to: "/category/posters" },
+  { label: "Branded t-shirts", to: "/category/t-shirts" },
+  { label: "Company branded apparel", to: getNavigationGroupPath("branding-apparel") },
+  { label: "Custom printed mugs", to: "/category/mugs-drinkware" },
+  { label: "Stickers and vehicle branding", to: "/category/stickers-vehicle-branding" },
+  { label: "Signage and sign boards", to: "/category/signage" },
+  { label: "Company profiles and booklets", to: "/category/booklets-magazines" },
+  { label: "Letterheads and stationery", to: "/category/stationery" },
+  { label: "Receipt and invoice books", to: "/products?search=" + encodeURIComponent("Receipt") },
+  { label: "Branded pens and gifts", to: "/category/promotional-items" },
+  { label: "Photo printing and framing", to: "/category/photo-printing-framing" },
+  { label: "Packaging and labels", to: "/category/packaging-labels" },
+  { label: "Graphic design services", to: getNavigationGroupPath("design-services") },
+  { label: "Election campaign printing", to: getNavigationGroupPath("election-printing") },
 ];
 
 export const HOME_FAQS: { q: string; a: string }[] = [
   {
-    q: "Where can I buy a genuine refurbished laptop in Kenya?",
-    a: "Techify Store Africa sells tested ex-UK refurbished laptops from HP (EliteBook, ProBook), Lenovo (ThinkPad, IdeaPad) and Dell (Latitude). Order online at techifystore.africa or on WhatsApp and we deliver anywhere in Kenya.",
+    q: "What printing services does Techify Printers offer?",
+    a: "Techify Printers handles business cards, flyers, posters, banners, signage, branded apparel and t shirts, mugs and drinkware, stickers and vehicle branding, company stationery, booklets and company profiles, packaging and labels, promotional items, photo printing and framing, graphic design and election printing. Order online or on WhatsApp.",
   },
   {
-    q: "What is the price of a refurbished laptop in Kenya?",
-    a: "Prices depend on the model, processor, RAM and storage. Use Shop by budget on our site (Under 20k, 20k to 40k, 40k to 60k, 60k to 100k and Over 100k) to see every laptop that fits what you want to spend, with the price shown in Kenya shillings.",
+    q: "How long does printing take?",
+    a: "Turnaround depends on the job. Business cards, flyers and document printing are often ready the same day, while large format banners, signage and branded apparel usually take one to three working days. Tell us your deadline on WhatsApp and we will confirm the fastest option.",
   },
   {
-    q: "Do refurbished laptops come with a warranty?",
-    a: "Yes. Every refurbished laptop is tested before dispatch and comes with a warranty. Ask us on WhatsApp if you want the warranty terms for a specific model.",
+    q: "Can you design the artwork or do I send my own?",
+    a: "Both. Send us a print ready PDF or your logo and text and our graphic design team will lay it out for you. We share a proof for your approval before we print, so you see exactly what you are getting.",
   },
   {
-    q: "Is it better to buy a refurbished or a new laptop?",
-    a: "A refurbished business laptop such as an HP EliteBook or Lenovo ThinkPad gives you a strong, durable machine for less money. A new laptop gives you the latest hardware and a full manufacturer warranty. Students and offices on a budget usually choose refurbished, gamers and designers often choose new or gaming laptops.",
-  },
-  {
-    q: "Do you deliver laptops and printers outside Nairobi?",
+    q: "Do you deliver printed work outside Nairobi?",
     a: "Yes. We offer same day delivery within Nairobi and deliver to all 47 counties in Kenya, including Mombasa, Kisumu, Nakuru, Eldoret, Thika, Nyeri and Machakos.",
+  },
+  {
+    q: "Can you print in bulk for events, companies and campaigns?",
+    a: "Yes. We print at volume for events, corporate branding and political campaigns, including banners, flags, backdrops, branded apparel, posters and promotional items, with pricing that improves as the quantity goes up.",
   },
   {
     q: "How do I pay?",
@@ -81,41 +81,41 @@ export function HomeSeoContent() {
         </div>
 
         <h2 className="mb-3 text-xl font-bold sm:text-2xl">
-          Laptop shop in Nairobi with delivery to all 47 counties
+          Printing services in Nairobi with delivery to all 47 counties
         </h2>
         <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
           <p>
-            Techify Store Africa is an online laptop shop in Nairobi, Kenya. We sell{" "}
-            <Link to={getNavigationGroupPath("refurbished-laptops")} className="font-medium text-primary hover:underline">
-              refurbished ex-UK laptops
+            Techify Printers is a printing company in Nairobi, Kenya. We print{" "}
+            <Link to={getNavigationGroupPath("business-printing")} className="font-medium text-primary hover:underline">
+              business cards, flyers and stationery
             </Link>
             ,{" "}
-            <Link to={getNavigationGroupPath("new-laptops")} className="font-medium text-primary hover:underline">
-              brand new laptops
+            <Link to={getNavigationGroupPath("banners-signage")} className="font-medium text-primary hover:underline">
+              banners and signage
             </Link>
             ,{" "}
-            <Link to={getNavigationGroupPath("gaming-laptops")} className="font-medium text-primary hover:underline">
-              gaming laptops
+            <Link to={getNavigationGroupPath("branding-apparel")} className="font-medium text-primary hover:underline">
+              branded apparel and promotional items
             </Link>
             ,{" "}
-            <Link to={getNavigationGroupPath("printers-scanners")} className="font-medium text-primary hover:underline">
-              printers and scanners
+            <Link to={getNavigationGroupPath("design-services")} className="font-medium text-primary hover:underline">
+              graphic design
             </Link>{" "}
             and{" "}
-            <Link to={getNavigationGroupPath("accessories")} className="font-medium text-primary hover:underline">
-              computer accessories
+            <Link to={getNavigationGroupPath("election-printing")} className="font-medium text-primary hover:underline">
+              election campaign printing
             </Link>{" "}
-            at fair laptop prices in Kenya.
+            at fair prices in Kenya.
           </p>
           <p>
-            Choose from business laptops like the HP EliteBook, HP ProBook, Lenovo ThinkPad and Dell Latitude,
-            student laptops for every budget, MacBooks, and gaming laptops from HP Omen, ASUS ROG and Lenovo Legion.
-            For home and office printing we stock Epson EcoTank ink tank printers, HP LaserJet and Canon printers,
-            plus SSDs, RAM, laptop chargers, batteries, keyboards, mice and networking gear.
+            Order business cards, letterheads, receipt books, company profiles and brochures for your office; roll up,
+            PVC and teardrop banners, backdrops and sign boards for your shopfront and events; branded t shirts, polos,
+            caps, mugs, pens and diaries for your team; and stickers, vehicle branding, packaging and labels for your
+            products. For campaigns we print posters, flags, banners and branded apparel at volume.
           </p>
           <p>
-            Every refurbished laptop is tested and comes with a warranty. Pay with M-Pesa at checkout without creating
-            an account, or{" "}
+            Send us a print ready design or let our team lay out your artwork, and we share a proof before printing. Pay
+            with M-Pesa at checkout without creating an account, or{" "}
             <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-[#128C7E] hover:underline">
               order on WhatsApp
             </a>
