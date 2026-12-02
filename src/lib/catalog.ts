@@ -33,48 +33,140 @@ export type NavigationMenuGroupDefinition = {
 
 export const MAIN_NAV_CATEGORIES: CategoryDefinition[] = [
   {
-    name: "Refurbished Laptops",
-    slug: "refurbished-laptops",
-    aliases: ["refurbished laptop", "refurbished", "ex uk laptops", "ex-uk laptops", "used laptops", "laptops", "laptop", "notebooks"],
-    description: "Tested ex-UK business laptops from HP, Dell and Lenovo with warranty.",
-    fallbackIcon: "💻",
+    name: "Business Cards",
+    slug: "business-cards",
+    aliases: ["business card", "name cards", "visiting cards"],
+    description: "Premium business cards with matte, gloss, spot UV and foil finishes.",
+    fallbackIcon: "📇",
   },
   {
-    name: "Accessories",
-    slug: "accessories",
-    aliases: ["accessory", "computer accessories", "peripherals", "storage", "networking", "keyboard and mouse", "laptop battery", "ink and toner"],
-    description: "Storage, networking, keyboards, mice, batteries and essential add-ons.",
-    fallbackIcon: "🎧",
+    name: "Flyers",
+    slug: "flyers",
+    aliases: ["flyer", "leaflets", "leaflet"],
+    description: "Full colour flyers and leaflets, A6 to A4.",
+    fallbackIcon: "📄",
   },
   {
-    name: "New Laptops",
-    slug: "new-laptops",
-    aliases: ["new laptop", "brand new laptops", "brand new laptop"],
-    description: "Brand new laptops with full manufacturer warranty.",
-    fallbackIcon: "🆕",
+    name: "Posters",
+    slug: "posters",
+    aliases: ["poster", "wall posters"],
+    description: "Posters from A3 to A0 for events and campaigns.",
+    fallbackIcon: "🖼️",
   },
   {
-    name: "Gaming Laptops",
-    slug: "gaming-laptops",
-    aliases: ["gaming laptop", "gaming", "rtx laptops"],
-    description: "High performance laptops with dedicated graphics for gaming and creative work.",
-    fallbackIcon: "🎮",
+    name: "Banners",
+    slug: "banners",
+    aliases: ["banner", "roll up banner", "pvc banner", "teardrop"],
+    description: "PVC, roll up, X and teardrop banners.",
+    fallbackIcon: "🎌",
   },
   {
-    name: "Printers & Scanners",
-    slug: "printers",
-    aliases: ["printer", "printers", "printers and scanners", "printers scanners", "printers-scanners", "scanner", "scanners"],
-    description: "Printers, scanners, ink and toner for home and office.",
+    name: "Events Display",
+    slug: "events-display",
+    aliases: ["event display", "backdrop", "media wall", "flags"],
+    description: "Backdrops, flags, selfie frames and event branding.",
+    fallbackIcon: "🎪",
+  },
+  {
+    name: "Branded Apparel",
+    slug: "branded-apparel",
+    aliases: ["apparel", "uniforms", "polo shirts", "hoodies", "reflectors"],
+    description: "Polos, hoodies, reflector jackets, aprons and caps.",
+    fallbackIcon: "🧥",
+  },
+  {
+    name: "T-Shirts",
+    slug: "t-shirts",
+    aliases: ["tshirt", "t shirt", "tee", "jerseys", "custom t-shirts"],
+    description: "Custom t shirts and jerseys, DTF and screen print.",
+    fallbackIcon: "👕",
+  },
+  {
+    name: "Mugs & Drinkware",
+    slug: "mugs-drinkware",
+    aliases: ["mug", "mugs", "drinkware", "water bottles", "flask"],
+    description: "Printed mugs, flasks and water bottles.",
+    fallbackIcon: "☕",
+  },
+  {
+    name: "Stickers & Vehicle Branding",
+    slug: "stickers-vehicle-branding",
+    aliases: ["stickers", "sticker", "vehicle branding", "car branding", "decals", "vinyl"],
+    description: "Vinyl stickers, labels, car decals and vehicle wraps.",
+    fallbackIcon: "🏷️",
+  },
+  {
+    name: "Signage",
+    slug: "signage",
+    aliases: ["signs", "sign boards", "3d signs", "illuminated signs"],
+    description: "Sign boards, 3D and illuminated signs and plaques.",
+    fallbackIcon: "🪧",
+  },
+  {
+    name: "Stationery",
+    slug: "stationery",
+    aliases: ["letterheads", "receipt books", "envelopes", "company stationery", "calendars"],
+    description: "Letterheads, receipt books, envelopes, folders and calendars.",
+    fallbackIcon: "📝",
+  },
+  {
+    name: "Booklets & Magazines",
+    slug: "booklets-magazines",
+    aliases: ["booklet", "magazine", "company profile", "books", "menus", "programs"],
+    description: "Company profiles, booklets, books, menus and programs.",
+    fallbackIcon: "📚",
+  },
+  {
+    name: "Packaging & Labels",
+    slug: "packaging-labels",
+    aliases: ["packaging", "boxes", "kraft bags", "tote bags", "product labels"],
+    description: "Branded boxes, kraft and jute bags and product labels.",
+    fallbackIcon: "📦",
+  },
+  {
+    name: "Photo Printing & Framing",
+    slug: "photo-printing-framing",
+    aliases: ["photo printing", "photo framing", "canvas", "mounted photos"],
+    description: "Photo prints, framing, canvas and mounting.",
+    fallbackIcon: "🖼️",
+  },
+  {
+    name: "Promotional Items",
+    slug: "promotional-items",
+    aliases: ["promo", "corporate gifts", "pens", "wristbands", "umbrellas", "mousepads"],
+    description: "Pens, mousepads, key holders, wristbands and umbrellas.",
+    fallbackIcon: "🎁",
+  },
+  {
+    name: "Graphic Design",
+    slug: "graphic-design",
+    aliases: ["design", "logo design", "artwork", "company profile design"],
+    description: "Logos, artwork and print ready design.",
+    fallbackIcon: "🎨",
+  },
+  {
+    name: "Digital Printing",
+    slug: "digital-printing",
+    aliases: ["document printing", "photocopy", "binding", "lamination"],
+    description: "Document printing, binding and lamination.",
     fallbackIcon: "🖨️",
   },
+  {
+    name: "Election Printing",
+    slug: "election-printing",
+    aliases: ["campaign printing", "campaign posters", "campaign t-shirts"],
+    description: "Campaign posters, t shirts, caps, banners and flags.",
+    fallbackIcon: "🗳️",
+  },
+
 ];
 
 /** The only categories the store sells. Everything else is hidden from the site. */
 export const STORE_CATEGORY_SLUGS = MAIN_NAV_CATEGORIES.map((category) => category.slug);
 
-export const LAPTOP_CATEGORY_SLUGS = ["refurbished-laptops", "new-laptops", "gaming-laptops"];
+export const LAPTOP_CATEGORY_SLUGS = ["business-cards", "flyers", "posters", "banners", "events-display", "branded-apparel", "t-shirts", "mugs-drinkware", "stickers-vehicle-branding", "signage", "stationery", "booklets-magazines", "packaging-labels", "photo-printing-framing", "promotional-items", "graphic-design", "digital-printing", "election-printing"];
 
-export const HOMEPAGE_CATEGORY_SECTION_SLUGS = ["refurbished-laptops", "printers", "accessories"] as const;
+export const HOMEPAGE_CATEGORY_SECTION_SLUGS = ["business-cards", "banners", "stationery"] as const;
 
 /** Price bands for the "Shop by budget" chips on listing pages (KSh). */
 export const BUDGET_BANDS: { label: string; min?: number; max?: number }[] = [
@@ -87,40 +179,48 @@ export const BUDGET_BANDS: { label: string; min?: number; max?: number }[] = [
 
 export const NAVIGATION_MENU_GROUPS: NavigationMenuGroupDefinition[] = [
   {
-    id: "refurbished-laptops",
-    name: "Refurbished Laptops",
-    aliases: ["refurbished", "ex uk laptops", "used laptops"],
-    categorySlugs: ["refurbished-laptops"],
-    description: "Tested ex-UK business laptops with warranty.",
+    id: "business-printing",
+    name: "Business Printing",
+    aliases: ["office printing", "corporate printing"],
+    categorySlugs: ["business-cards", "flyers", "posters", "stationery", "booklets-magazines", "digital-printing"],
+    description: "Business cards, flyers, posters, stationery and company profiles.",
   },
   {
-    id: "accessories",
-    name: "Accessories",
-    aliases: ["accessory", "peripherals", "add-ons"],
-    categorySlugs: ["accessories"],
-    description: "Storage, networking, keyboards, mice and more.",
+    id: "banners-signage",
+    name: "Banners & Signage",
+    aliases: ["banners", "signage", "large format"],
+    categorySlugs: ["banners", "events-display", "signage", "stickers-vehicle-branding"],
+    description: "Banners, event displays, signage, stickers and vehicle branding.",
   },
   {
-    id: "new-laptops",
-    name: "New Laptops",
-    aliases: ["brand new laptops"],
-    categorySlugs: ["new-laptops"],
-    description: "Brand new laptops with manufacturer warranty.",
+    id: "branding-apparel",
+    name: "Branding & Apparel",
+    aliases: ["apparel", "branding", "gifts"],
+    categorySlugs: ["branded-apparel", "t-shirts", "mugs-drinkware", "promotional-items"],
+    description: "Branded t shirts, apparel, mugs and promotional gifts.",
   },
   {
-    id: "gaming-laptops",
-    name: "Gaming Laptops",
-    aliases: ["gaming"],
-    categorySlugs: ["gaming-laptops"],
-    description: "Dedicated graphics for gaming and creative work.",
+    id: "packaging-photo",
+    name: "Packaging & Photo",
+    aliases: ["packaging", "photo"],
+    categorySlugs: ["packaging-labels", "photo-printing-framing"],
+    description: "Packaging, labels, photo printing and framing.",
   },
   {
-    id: "printers-scanners",
-    name: "Printers & Scanners",
-    aliases: ["printers and scanners", "printer and scanner", "office printing"],
-    categorySlugs: ["printers"],
-    description: "Print, scan, ink and toner for homes and businesses.",
+    id: "design-services",
+    name: "Design Services",
+    aliases: ["design", "graphic design"],
+    categorySlugs: ["graphic-design"],
+    description: "Logo and graphic design services.",
   },
+  {
+    id: "election-printing",
+    name: "Election Printing",
+    aliases: ["campaign printing"],
+    categorySlugs: ["election-printing"],
+    description: "Fast campaign and election printing.",
+  },
+
 ];
 
 /** Hidden group (not in the menu) so old /products?group=laptops links show every laptop. */
