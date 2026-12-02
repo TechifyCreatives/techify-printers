@@ -73,19 +73,19 @@ const HOME_JSON_LD = [buildHomeFaqSchema()];
 
 const HOME_SECTION_DEFINITIONS = [
   {
-    ctaLabel: "View All Business Cards",
-    slug: "business-cards",
-    title: "Business Cards",
+    ctaLabel: "View All Refurbished Laptops",
+    slug: "refurbished-laptops",
+    title: "Refurbished Laptops",
   },
   {
-    ctaLabel: "View All Printers",
-    slug: "printers",
-    title: "Banners",
+    ctaLabel: "View All Banners",
+    slug: "banners",
+    title: "Printers & Scanners",
   },
   {
-    ctaLabel: "View All Stationery",
-    slug: "accessories",
-    title: "Stationery",
+    ctaLabel: "View All Accessories",
+    slug: "stationery",
+    title: "Accessories",
   },
 ] as const;
 
@@ -205,7 +205,7 @@ export default function Index() {
         throw error;
       }
 
-      // Only the store categories (Laptops, Banners, Stationery).
+      // Only the store categories (Laptops, Printers & Scanners, Accessories).
       const categoryRecords = ((categoryData || []) as CategoryRecord[]).filter((record) =>
         Boolean(resolveCategory(record.name)),
       );
@@ -332,33 +332,33 @@ export default function Index() {
   ];
 
   const laptopsSection = homepageSections[0] || {
-    ctaLabel: "View All Business Cards",
-    href: getCategoryPath("business-cards"),
+    ctaLabel: "View All Refurbished Laptops",
+    href: getCategoryPath("refurbished-laptops"),
     products: [],
-    title: "Business Cards",
+    title: "Refurbished Laptops",
   };
 
   const printersSection = homepageSections[1] || {
-    ctaLabel: "View All Printers",
+    ctaLabel: "View All Banners",
     href: getCategoryPath("printers"),
     products: [],
-    title: "Banners",
+    title: "Printers & Scanners",
   };
 
   const accessoriesSection = homepageSections[2] || {
-    ctaLabel: "View All Stationery",
+    ctaLabel: "View All Accessories",
     href: getCategoryPath("accessories"),
     products: [],
-    title: "Stationery",
+    title: "Accessories",
   };
 
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Laptops Price in Kenya | Refurbished, New & Flyers, Printers"
+        title="Laptops Price in Kenya | Refurbished, New & Gaming Laptops, Printers"
         description="Buy refurbished ex-UK laptops, new and gaming laptops, printers and computer accessories at the best prices in Kenya. HP EliteBook, Lenovo ThinkPad, Dell Latitude, MacBook. Pay with M-Pesa, order on WhatsApp, delivery to all 47 counties."
         jsonLd={HOME_JSON_LD}
-        keywords="laptops price in Kenya, refurbished laptops Kenya, ex-UK laptops Nairobi, used laptops Kenya, HP EliteBook price in Kenya, Lenovo ThinkPad price in Kenya, Dell Latitude Kenya, MacBook price in Kenya, gaming laptops Kenya, new laptops Kenya, student laptops Kenya, laptops under 20000 Kenya, printers price in Kenya, Epson EcoTank Kenya, HP LaserJet Kenya, computer accessories Kenya, laptop shop Nairobi, Techify Printers"
+        keywords="laptops price in Kenya, refurbished laptops Kenya, ex-UK laptops Nairobi, used laptops Kenya, HP EliteBook price in Kenya, Lenovo ThinkPad price in Kenya, Dell Latitude Kenya, MacBook price in Kenya, gaming laptops Kenya, new laptops Kenya, student laptops Kenya, laptops under 20000 Kenya, printers price in Kenya, Epson EcoTank Kenya, HP LaserJet Kenya, computer accessories Kenya, laptop shop Nairobi, Techify Store Africa"
       />
       <Navbar />
 
