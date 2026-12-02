@@ -18,7 +18,7 @@ const MAX_SUGGESTIONS = 6;
 
 export function SmartSearch({
   className,
-  placeholder = "Search laptops, printers, accessories, brands...",
+  placeholder = "Search business cards, banners, t-shirts, signage...",
 }: SmartSearchProps) {
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
