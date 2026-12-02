@@ -61,20 +61,20 @@ export default function CountyLanding() {
   );
 
   const name = county?.name ?? "Kenya";
-  const title = `Laptops, Printers & Accessories in ${name}`;
-  const description = `Buy refurbished, new and gaming laptops, printers and computer accessories in ${name}${
+  const title = `Printing, Printers & Accessories in ${name}`;
+  const description = `Buy business cards, banners, flyers, signage and branding and promotional items in ${name}${
     county ? ` (${county.towns})` : ""
-  }. Pay with M-Pesa, order on WhatsApp, fast delivery to ${name} from Techify Kenya.`;
+  }. Pay with M-Pesa, order on WhatsApp, fast delivery to ${name} from Techify Printers.`;
 
   const jsonLd = [
     buildBreadcrumbSchema([
       { name: "Home", url: `${BASE_URL}/` },
-      { name: `Laptops in ${name}`, url: `${BASE_URL}/laptops-in/${county?.slug ?? ""}` },
+      { name: `Printing in ${name}`, url: `${BASE_URL}/laptops-in/${county?.slug ?? ""}` },
     ]),
     {
       "@context": "https://schema.org",
       "@type": "Store",
-      name: "Techify Kenya",
+      name: "Techify Printers",
       url: BASE_URL,
       telephone: "+254722168507",
       paymentAccepted: "M-Pesa, Cash",
@@ -87,17 +87,17 @@ export default function CountyLanding() {
       mainEntity: [
         {
           "@type": "Question",
-          name: `Do you deliver laptops to ${name}?`,
+          name: `Do you deliver printing to ${name}?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `Yes. Techify Kenya delivers laptops, printers and accessories to ${name}${
+            text: `Yes. Techify Printers delivers printing to ${name}${
               county ? `, including ${county.towns}` : ""
             }. Orders are dispatched the same or next working day.`,
           },
         },
         {
           "@type": "Question",
-          name: `How do I pay for a laptop delivered to ${name}?`,
+          name: `How do I pay for printing delivered to ${name}?`,
           acceptedAnswer: {
             "@type": "Answer",
             text: "Pay securely with M-Pesa at checkout (you get an STK prompt on your phone), or order on WhatsApp and our team will guide you.",
@@ -105,10 +105,10 @@ export default function CountyLanding() {
         },
         {
           "@type": "Question",
-          name: "Do refurbished laptops come with a warranty?",
+          name: "What if there is a misprint on my order?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Every refurbished laptop is tested before dispatch and comes with a warranty.",
+            text: "Yes. We share a proof for your approval and reprint at no charge if we make an error.",
           },
         },
       ],
@@ -120,7 +120,7 @@ export default function CountyLanding() {
       <SEO
         title={title}
         description={description}
-        keywords={`laptops ${name}, refurbished laptops ${name}, buy laptop ${name}, printers ${name}, computer accessories ${name}, laptop shop ${name}`}
+        keywords={`printing ${name}, printed work ${name}, buy print ${name}, printers ${name}, promotional items ${name}, print shop ${name}`}
         canonical={`${BASE_URL}/laptops-in/${county?.slug ?? ""}`}
         jsonLd={jsonLd}
         noIndex={!county}
@@ -129,7 +129,7 @@ export default function CountyLanding() {
 
       <main className="container mx-auto px-4 py-8">
         <nav className="mb-4 text-sm text-muted-foreground">
-          <Link to="/" className="hover:text-primary">Home</Link> / <span>Laptops in {name}</span>
+          <Link to="/" className="hover:text-primary">Home</Link> / <span>Printing in {name}</span>
         </nav>
 
         <section className="mb-8 rounded-2xl border bg-card p-6 md:p-8">
@@ -146,7 +146,7 @@ export default function CountyLanding() {
               <Smartphone className="h-5 w-5 text-primary" /> Pay with M-Pesa
             </div>
             <div className="flex items-center gap-3 rounded-xl bg-muted/60 p-3 text-sm">
-              <ShieldCheck className="h-5 w-5 text-primary" /> Tested, with warranty
+              <ShieldCheck className="h-5 w-5 text-primary" /> Tested, with quality guarantee
             </div>
           </div>
         </section>
