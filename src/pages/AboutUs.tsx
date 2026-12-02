@@ -16,8 +16,8 @@ const AboutUs = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="About Us | Techify Store Africa"
-        description="Techify Store Africa sells refurbished and new laptops, gaming laptops, printers, computer accessories and professional repair services, with delivery across Kenya."
+        title="About Us | Techify Printers"
+        description="Techify Printers is a Nairobi printing company for business cards, banners, signage, branded apparel, stickers, stationery and promotional printing, with delivery across Kenya."
         canonical="/about-us"
       />
       <Navbar />
@@ -28,12 +28,12 @@ const AboutUs = () => {
           <div className="container mx-auto px-4 text-center max-w-4xl">
             <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">About Us</p>
             <h1 className="text-3xl md:text-5xl font-bold mb-6 text-foreground">
-              Welcome to Techify Store Africa
+              Welcome to Techify Printers
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              At Techify Store Africa, we are passionate about connecting people with technology that works.
-              Based in Africa and built for Africa, we are your trusted destination for quality IT products —
-              from refurbished and new laptops to gaming laptops, printers, computer accessories and professional repair solutions.
+              At Techify Printers, we are passionate about helping Kenyan businesses look professional with quality print and branding.
+              Based in Africa and built for Africa, we are your trusted destination for quality printing and branding , 
+              from business cards, flyers and stationery to banners, signage, branded apparel, stickers and promotional items.
             </p>
           </div>
         </section>
@@ -42,13 +42,13 @@ const AboutUs = () => {
         <section className="py-16">
           <div className="container mx-auto px-4 max-w-4xl space-y-6 text-muted-foreground leading-relaxed">
             <p>
-              We understand that technology is no longer a luxury — it is the backbone of business, education,
+              We understand that great print is no longer a luxury, it is the backbone of business, events
               communication, and everyday life. That is why we are committed to offering genuine, reliable
               products at competitive prices, backed by honest service you can count on.
             </p>
             <p>
-              Whether you are a student setting up your first laptop, a business upgrading its workstations,
-              or someone in need of a fast and professional device repair, Techify Store Africa is here to
+              Whether you are a startup printing your first business cards, a company branding an event,
+              or an organisation running a campaign, Techify Printers is here to
               make that journey seamless.
             </p>
           </div>
@@ -84,7 +84,7 @@ const AboutUs = () => {
         {/* Closing */}
         <section className="py-16">
           <div className="container mx-auto px-4 text-center max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">More than a store — your technology partner.</h2>
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">More than a print shop, your branding partner.</h2>
             <p className="text-muted-foreground">
               From the first click to long after delivery, we are here to support your tech journey across Africa.
             </p>
