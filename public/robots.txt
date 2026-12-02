@@ -1,0 +1,21 @@
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+
+# Disallow admin and sensitive/private pages
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth
+Disallow: /checkout
+Disallow: /profile
+Disallow: /orders
+Disallow: /wishlist
+Disallow: /reset-password
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://www.techifystore.africa/sitemap.xml
+Sitemap: https://www.techifystore.africa/products-sitemap.xml

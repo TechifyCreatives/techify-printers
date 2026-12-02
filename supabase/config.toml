@@ -1,0 +1,16 @@
+project_id = "qegbbzaeowzkvihpfvem"
+
+[functions.mpesa-stk-push]
+verify_jwt = false
+
+[functions.mpesa-callback]
+verify_jwt = false
+
+[functions.mpesa-reconcile]
+verify_jwt = false
+
+[functions.mpesa-simulate-callback]
+verify_jwt = false
+
+[functions.analyze-purchase-patterns]
+verify_jwt = false
