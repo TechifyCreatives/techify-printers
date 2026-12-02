@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
-const SITE_NAME = "Techify Kenya";
-const BASE_URL = "https://www.techifystore.africa";
+const SITE_NAME = "Techify Printers";
+const BASE_URL = "https://techify-printers.vercel.app";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/android-chrome-512x512.png`;
 
 interface SEOProps {
@@ -70,7 +70,7 @@ export const SEO = ({
     set("name", "twitter:title", fullTitle);
     set("name", "twitter:description", description);
     set("name", "twitter:image", ogImage.startsWith("http") ? ogImage : `${BASE_URL}${ogImage}`);
-    set("name", "twitter:site", "@TechifyKenya");
+    set("name", "twitter:site", "@TechifyPrinters");
 
     // ── Canonical ─────────────────────────────────────────────────────────────
     const canonicalUrl = canonical || window.location.href;
