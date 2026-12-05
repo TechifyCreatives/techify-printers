@@ -303,6 +303,8 @@ export default function ProductDetail() {
       }));
   const productCondition = formatProductCondition(product.condition);
 
+  const [configured, setConfigured] = useState<{ total: number; addToCart: () => void } | null>(null);
+
   const handleAddToCart = () => {
     // Pricing is set in the configurator below (per-product, live). Send the
     // customer there so they add at the correct configured price, never the base.
@@ -627,7 +629,7 @@ export default function ProductDetail() {
 
             {/* Print order configurator */}
             <div id="configure" className="scroll-mt-24">
-              <PrintOrderPanel product={product} />
+              <PrintOrderPanel product={product} onStateChange={setConfigured} />
             </div>
 
             <Separator />
@@ -854,9 +856,9 @@ export default function ProductDetail() {
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[11px] text-muted-foreground">{product.name}</p>
-            <p className="text-base font-bold leading-tight">KSh {finalPrice.toLocaleString()}</p>
+            <p className="text-base font-bold leading-tight">KSh {(configured?.total ?? finalPrice).toLocaleString()}</p>
           </div>
-          <Button size="sm" className="h-10 rounded-lg px-3" onClick={handleAddToCart} disabled={finalStock === 0}>
+          <Button size="sm" className="h-10 rounded-lg px-3" onClick={() => (configured ? configured.addToCart() : handleAddToCart())} disabled={finalStock === 0}>
             <ShoppingCart className="mr-1.5 h-4 w-4" />
             Add to Cart
           </Button>
@@ -872,4 +874,4 @@ export default function ProductDetail() {
       <Footer />
     </div>
   );
-}
+            }
