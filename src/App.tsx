@@ -278,7 +278,7 @@ const App = () => (
               />
               <Route path="/repairs" element={<Repairs />} />
               <Route path="/help" element={<Help />} />
-                <Route path="/laptops-in/:county" element={<CountyLanding />} />
+                <Route path="/printing-in/:county" element={<CountyLanding />} />
 
               {/* Protected User Routes */}
               <Route
