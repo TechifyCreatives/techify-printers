@@ -47,7 +47,7 @@ interface PrintOrderProduct {
   sku?: string | null;
   pricing_config?: Pske | null;
 }
-interface PrintOrderPanelProps { product: PrintOrderProduct | null; ; onStateChange?: (s: { total: number; addToCart: () => void }) => void }
+interface PrintOrderPanelProps { product: PrintOrderProduct | null; onStateChange?: (s: { total: number; addToCart: () => void }) => void }
 
 const DELIVERY = [
   { label: "Pickup, Techify Printers Nairobi CBD", price: 0 },
@@ -420,4 +420,4 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
       </div>
     </section>
   );
-                                                  }
+      }
