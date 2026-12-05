@@ -65,50 +65,7 @@ interface Product {
 }
 
 // Page titles and descriptions built around what Kenyan shoppers search for.
-const CATEGORY_SEO: Record<string, { title: string; description: string; keywords: string }> = {
-  "refurbished-laptops": {
-    title: "Refurbished Laptops Price in Kenya | Ex-UK HP, Dell & Lenovo",
-    description:
-      "Buy tested refurbished ex-UK laptops in Kenya: HP EliteBook, HP ProBook, Lenovo ThinkPad, Dell Latitude and MacBook, with warranty. Shop by budget, pay with M-Pesa, delivery to all 47 counties.",
-    keywords:
-      "refurbished laptops Kenya, refurbished laptops price in Kenya, ex-UK laptops Nairobi, used laptops Kenya, second hand laptops Nairobi, HP EliteBook price in Kenya, Lenovo ThinkPad price in Kenya, Dell Latitude price in Kenya, cheap laptops Kenya, student laptops Kenya, laptops under 20000 Kenya",
-  },
-  "new-laptops": {
-    title: "New Laptops Price in Kenya | HP, Lenovo, Dell, ASUS",
-    description:
-      "Brand new laptops in Kenya with full manufacturer warranty: HP, Lenovo, Dell, ASUS, Acer and Apple. Best prices, M-Pesa payment and fast delivery countrywide.",
-    keywords:
-      "new laptops Kenya, brand new laptops price in Kenya, HP laptops price in Kenya, Lenovo laptops Kenya, Dell laptops Kenya, ASUS laptops Kenya, MacBook price in Kenya, laptops Nairobi",
-  },
-  "gaming-laptops": {
-    title: "Gaming Laptops Price in Kenya | HP Omen, ASUS ROG, Lenovo Legion",
-    description:
-      "Gaming laptops in Kenya with dedicated NVIDIA RTX graphics: HP Omen, HP Victus, ASUS ROG, ASUS TUF, Lenovo Legion and more. Pay with M-Pesa, delivery to all 47 counties.",
-    keywords:
-      "gaming laptops Kenya, gaming laptop price in Kenya, HP Omen price in Kenya, HP Victus Kenya, ASUS ROG Kenya, ASUS TUF Kenya, Lenovo Legion Kenya, RTX laptop Kenya",
-  },
-  "printers-scanners": {
-    title: "Printers Price in Kenya | Epson EcoTank, HP LaserJet, Canon",
-    description:
-      "Printers and scanners in Kenya for home and office: Epson EcoTank ink tank printers, HP LaserJet, Canon and more, plus ink and toner. Best prices and countrywide delivery.",
-    keywords:
-      "printers price in Kenya, Epson EcoTank price in Kenya, Epson L3250 price in Kenya, HP LaserJet price in Kenya, Canon printers Kenya, scanners Kenya, ink tank printer Kenya, office printers Nairobi",
-  },
-  accessories: {
-    title: "Computer Accessories Price in Kenya | SSD, RAM, Chargers, Keyboards",
-    description:
-      "Laptop and computer accessories in Kenya: SSDs, RAM, external hard drives, laptop chargers and batteries, keyboards, mice, routers and more. Pay with M-Pesa, fast delivery.",
-    keywords:
-      "computer accessories Kenya, laptop accessories Nairobi, SSD price in Kenya, RAM price in Kenya, laptop charger price in Kenya, laptop battery Kenya, wireless keyboard and mouse Kenya, external hard drive price in Kenya, router price in Kenya",
-  },
-  all: {
-    title: "Laptops, Printers & Accessories Price in Kenya",
-    description:
-      "Shop refurbished, new and gaming laptops, printers, scanners and computer accessories at the best prices in Kenya. Pay with M-Pesa, order on WhatsApp, delivery to all 47 counties.",
-    keywords:
-      "laptops price in Kenya, refurbished laptops Kenya, printers price in Kenya, computer accessories Kenya, laptop shop Nairobi, buy laptops online Kenya",
-  },
-};
+const CATEGORY_SEO: Record<string, { title: string; description: string; keywords: string }> = {};
 CATEGORY_SEO.printers = CATEGORY_SEO["printers-scanners"];
 
 export default function Products() {
@@ -215,7 +172,7 @@ export default function Products() {
     setLoading(true);
 
     try {
-      // Only Laptops, Printers & Scanners and Accessories are ever shown.
+      // Catalog is loaded from the store and filtered by the active navigation group.
       let catalog = (await loadStoreCatalog(force)) as unknown as (Product & {
         categoryName?: string | null;
       })[];
@@ -406,8 +363,8 @@ export default function Products() {
         keywords={seoMeta.keywords}
         canonical={
           resolvedCategory
-            ? `https://www.techifystore.africa/category/${resolvedCategory.slug}`
-            : "https://www.techifystore.africa/products"
+            ? `https://techify-printers.vercel.app/category/${resolvedCategory.slug}`
+            : "https://techify-printers.vercel.app/products"
         }
         jsonLd={
           resolvedCategory
