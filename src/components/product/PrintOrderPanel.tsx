@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -133,7 +133,29 @@ function unitPriceFor(tiers: Tier[], qty: number): number {
 
 export function PrintOrderPanel({ product }: PrintOrderPanelProps) {
   const groups = useMemo(() => specGroups(product ? product.name : ""), [product]);
-  const cfg: PricingConfig = (product && product.pricing_config) || {};
+  // The product prop may not carry pricing_config (the page builds a trimmed
+  // object), so fetch it by id when it is missing.
+  const [fetchedCfg, setFetchedCfg] = useState<PricingConfig | null>(null);
+  useEffect(() => {
+    if (!product || product.pricing_config) {
+      setFetchedCfg(null);
+      return;
+    }
+    let active = true;
+    supabase
+      .from("products")
+      .select("pricing_config")
+      .eq("id", product.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        const pc = (data as { pricing_config?: PricingConfig } | null)?.pricing_config;
+        if (active && pc) setFetchedCfg(pc);
+      });
+    return () => {
+      active = false;
+    };
+  }, [product]);
+  const cfg: PricingConfig = (product && product.pricing_config) || fetchedCfg || {};
   const tiers: Tier[] = Array.isArray(cfg.quantity_tiers) ? cfg.quantity_tiers : [];
   const unitLabel = cfg.unit_label || "pieces";
   const isQuote = cfg.model === "quote" || tiers.length === 0;
