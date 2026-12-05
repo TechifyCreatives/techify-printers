@@ -382,7 +382,7 @@ export default function ProductDetail() {
             ? product.description.replace(/\s+/g, " ").slice(0, 110).trim() + "..."
             : "Genuine, tested and with warranty."
         } Pay with M-Pesa, delivery to all 47 counties.`}
-        keywords={`${product.name} price in Kenya, buy ${product.name} Nairobi, ${product.brand ? `${product.brand} laptops Kenya, ${product.brand} price in Kenya, ` : ""}Techify Printers Africa`}
+        keywords={`${product.name} price in Kenya, buy ${product.name} Nairobi, ${product.brand ? `${product.brand} printing Kenya, ${product.brand} price in Kenya, ` : ""}Techify Printers Africa`}
         ogImage={product.images?.[0]}
         ogType="product"
         canonical={`https://techify-printers.vercel.app/products/${product.id}`}
