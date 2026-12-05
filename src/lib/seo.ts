@@ -5,7 +5,7 @@
  * in an @graph array under https://schema.org).
  */
 
-const BASE_URL = "https://www.techifystore.africa";
+const BASE_URL = "https://techify-printers.vercel.app";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -180,7 +180,7 @@ export function buildLocalBusinessSchema(): Record<string, unknown> {
   return {
     "@type": "Store",
     name: "Techify Kenya",
-    description: "Laptops, printers and computer accessories store in Kenya",
+    description: "Business cards, banners, signage and branding printed fast across Kenya.",
     url: BASE_URL,
     logo: `${BASE_URL}/android-chrome-512x512.png`,
     priceRange: "KSh 1,000 – KSh 500,000",
