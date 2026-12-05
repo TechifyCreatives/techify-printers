@@ -5,11 +5,11 @@ import { SEO } from "@/components/SEO";
 const sections = [
   {
     title: "1. General",
-    body: "These terms apply to all visitors, users, and customers of Techify Store Africa. We reserve the right to update these terms at any time without prior notice. Continued use of our platform constitutes acceptance of any changes.",
+    body: "These terms apply to all visitors, users, and customers of Techify Printers. We reserve the right to update these terms at any time without prior notice. Continued use of our platform constitutes acceptance of any changes.",
   },
   {
     title: "2. Products",
-    body: "We strive to ensure all product descriptions, images, and specifications are accurate. However, minor variations may occur. Techify Store Africa reserves the right to withdraw or modify any product listing at any time.",
+    body: "We strive to ensure all product descriptions, images, and specifications are accurate. However, minor variations may occur. Techify Printers reserves the right to withdraw or modify any product listing at any time.",
   },
   {
     title: "3. Pricing",
@@ -25,15 +25,15 @@ const sections = [
   },
   {
     title: "6. Limitation of Liability",
-    body: "Techify Store Africa shall not be liable for any indirect, incidental, or consequential damages arising from the use or inability to use our products or services.",
+    body: "Techify Printers shall not be liable for any indirect, incidental, or consequential damages arising from the use or inability to use our products or services.",
   },
   {
     title: "7. Intellectual Property",
-    body: "All content on this website — including logos, images, and text — is the property of Techify Store Africa and may not be reproduced without written permission.",
+    body: "All content on this website — including logos, images, and text — is the property of Techify Printers and may not be reproduced without written permission.",
   },
   {
     title: "8. Governing Law",
-    body: "These terms are governed by the laws applicable in the jurisdiction where Techify Store Africa is registered and operates.",
+    body: "These terms are governed by the laws applicable in the jurisdiction where Techify Printers is registered and operates.",
   },
 ];
 
@@ -41,8 +41,8 @@ const TermsConditions = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="Terms & Conditions | Techify Store Africa"
-        description="Read the Terms and Conditions governing the use of Techify Store Africa's website, products, and services."
+        title="Terms & Conditions | Techify Printers"
+        description="Read the Terms and Conditions governing the use of Techify Printers's website, products, and services."
         canonical="/policies/terms-conditions"
       />
       <Navbar />
@@ -59,7 +59,7 @@ const TermsConditions = () => {
         <section className="py-12 md:py-16">
           <div className="container mx-auto px-4 max-w-4xl">
             <p className="text-muted-foreground leading-relaxed mb-10">
-              By accessing and using the Techify Store Africa website and services, you agree to be bound by the
+              By accessing and using the Techify Printers website and services, you agree to be bound by the
               following Terms and Conditions. Please read them carefully before placing an order.
             </p>
 
