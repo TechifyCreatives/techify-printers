@@ -11,3 +11,4 @@ Disallow: /login
 Disallow: /admin
 
 Sitemap: https://techify-printers.vercel.app/sitemap.xml
+Sitemap: https://techify-printers.vercel.app/products-sitemap.xml
