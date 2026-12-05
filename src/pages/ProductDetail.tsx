@@ -92,6 +92,7 @@ export default function ProductDetail() {
   const navigate = useNavigate();
   const { addItem } = useCart();
   const [product, setProduct] = useState<DBProduct | null>(null);
+  const [configured, setConfigured] = useState<{ total: number; addToCart: () => void } | null>(null);
   const [categoryName, setCategoryName] = useState<string | null>(null);
   const [categorySlug, setCategorySlug] = useState<string | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<RelatedProduct[]>([]);
@@ -105,7 +106,6 @@ export default function ProductDetail() {
     Record<string, string>
   >({});
   const [selectedVariantSku, setSelectedVariantSku] = useState<string | null>(
-  const [configured, setConfigured] = useState<{ total: number; addToCart: () => void } | null>(null);
     null,
   );
 
@@ -873,4 +873,4 @@ export default function ProductDetail() {
       <Footer />
     </div>
   );
-           }
+    }
