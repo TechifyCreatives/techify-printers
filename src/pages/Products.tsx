@@ -65,7 +65,13 @@ interface Product {
 }
 
 // Page titles and descriptions built around what Kenyan shoppers search for.
-const CATEGORY_SEO: Record<string, { title: string; description: string; keywords: string }> = {};
+const CATEGORY_SEO: Record<string, { title: string; description: string; keywords: string }> = {
+  all: {
+    title: "Printing Services in Kenya | Techify Printers",
+    description: "Business cards, banners, signage, branding and promotional printing across Kenya. Order on WhatsApp or pay with M-Pesa.",
+    keywords: "printing Kenya, business cards, banners, signage, branding, Nairobi printing, Techify Printers",
+  },
+};
 CATEGORY_SEO.printers = CATEGORY_SEO["printers-scanners"];
 
 export default function Products() {
