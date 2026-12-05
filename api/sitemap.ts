@@ -3,9 +3,9 @@ import { supabaseAdmin } from "../server/utils/supabase.js";
 
 // Dynamic sitemap: every product, every category and the 47 county landing pages.
 // Served at /products-sitemap.xml (see vercel.json) and listed in robots.txt.
-const BASE_URL = "https://www.techifystore.africa";
+const BASE_URL = "https://techify-printers.vercel.app";
 
-const CATEGORY_SLUGS = ["refurbished-laptops", "new-laptops", "gaming-laptops", "accessories", "printers"];
+const CATEGORY_SLUGS = ["business-cards", "flyers", "posters", "banners", "events-display", "branded-apparel", "t-shirts", "mugs-drinkware", "stickers-vehicle-branding", "signage", "stationery", "booklets-magazines", "packaging-labels", "photo-printing-framing", "promotional-items", "graphic-design", "digital-printing", "election-printing"];
 
 const COUNTY_SLUGS = [
   "baringo", "bomet", "bungoma", "busia", "elgeyo-marakwet", "embu", "garissa", "homa-bay", "isiolo",
@@ -87,7 +87,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const entries: string[] = [];
 
   for (const slug of CATEGORY_SLUGS) entries.push(url(`${BASE_URL}/category/${slug}`, "daily", "0.9", today));
-  for (const slug of COUNTY_SLUGS) entries.push(url(`${BASE_URL}/laptops-in/${slug}`, "weekly", "0.7", today));
+  for (const slug of COUNTY_SLUGS) entries.push(url(`${BASE_URL}/printing-in/${slug}`, "weekly", "0.7", today));
 
   try {
     const { data } = await supabaseAdmin
