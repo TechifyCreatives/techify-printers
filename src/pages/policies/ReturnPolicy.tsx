@@ -18,7 +18,7 @@ const sections: { title: string; body?: string; intro?: string; list?: string[] 
     intro: "The following cannot be returned:",
     list: [
       "Items damaged due to misuse, accidents, or unauthorized repairs",
-      "Software, licenses, or digital products once delivered or activated",
+      "Custom or personalised printed items produced from your approved artwork or proof",
       "Items returned after the 7-day window without prior authorization",
     ],
   },
@@ -33,8 +33,8 @@ const sections: { title: string; body?: string; intro?: string; list?: string[] 
     ],
   },
   {
-    title: "4. Repairs vs. Returns",
-    body: "In some cases — particularly for electronics — we may offer a professional repair or replacement instead of a direct return, depending on the nature of the fault.",
+    title: "4. Reprints for Print Errors",
+    body: "If a printed item arrives faulty or does not match the proof you approved because of an error on our side, we will reprint it at no extra cost. Please report the issue within 7 days with clear photos.",
   },
   {
     title: "5. Refunds",
@@ -46,8 +46,8 @@ const ReturnPolicy = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="Return Policy | Techify Store Africa"
-        description="Read Techify Store Africa's Return Policy covering eligibility, return process, repairs, and refunds."
+        title="Return Policy | Techify Printers"
+        description="Read Techify Printers's Return Policy covering eligibility, return process, repairs, and refunds."
         canonical="/policies/return-policy"
       />
       <Navbar />
