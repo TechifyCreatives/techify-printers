@@ -23,7 +23,7 @@ type CatalogProduct = {
   categoryName?: string | null;
 };
 
-const BASE_URL = "https://www.techifystore.africa";
+const BASE_URL = "https://techify-printers.vercel.app";
 
 export default function CountyLanding() {
   const { county: countySlug } = useParams();
@@ -69,7 +69,7 @@ export default function CountyLanding() {
   const jsonLd = [
     buildBreadcrumbSchema([
       { name: "Home", url: `${BASE_URL}/` },
-      { name: `Printing in ${name}`, url: `${BASE_URL}/laptops-in/${county?.slug ?? ""}` },
+      { name: `Printing in ${name}`, url: `${BASE_URL}/printing-in/${county?.slug ?? ""}` },
     ]),
     {
       "@context": "https://schema.org",
@@ -121,7 +121,7 @@ export default function CountyLanding() {
         title={title}
         description={description}
         keywords={`printing ${name}, printed work ${name}, buy print ${name}, printers ${name}, promotional items ${name}, print shop ${name}`}
-        canonical={`${BASE_URL}/laptops-in/${county?.slug ?? ""}`}
+        canonical={`${BASE_URL}/printing-in/${county?.slug ?? ""}`}
         jsonLd={jsonLd}
         noIndex={!county}
       />
@@ -218,7 +218,7 @@ export default function CountyLanding() {
             {KENYA_COUNTIES.map((item) => (
               <Link
                 key={item.slug}
-                to={`/laptops-in/${item.slug}`}
+                to={`/printing-in/${item.slug}`}
                 className={
                   "rounded-full border px-3 py-1 text-xs transition-colors hover:border-primary hover:text-primary " +
                   (item.slug === county?.slug ? "border-primary bg-primary text-primary-foreground" : "")
