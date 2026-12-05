@@ -11,7 +11,7 @@ const sections: {
 }[] = [
   {
     title: "1. Payment Before Shipping",
-    body: "All orders must be paid in full before they are processed and dispatched. No order will be packed, reserved, or shipped without confirmed payment. This policy ensures order accuracy and protects both the customer and Techify Store Africa.",
+    body: "All orders must be paid in full before they are processed and dispatched. No order will be packed, reserved, or shipped without confirmed payment. This policy ensures order accuracy and protects both the customer and Techify Printers.",
   },
   {
     title: "2. Order Processing",
@@ -28,7 +28,7 @@ const sections: {
   },
   {
     title: "",
-    body: "Techify Store Africa is not responsible for delays caused by courier services, public holidays, or circumstances beyond our control.",
+    body: "Techify Printers is not responsible for delays caused by courier services, public holidays, or circumstances beyond our control.",
   },
   {
     title: "4. Shipping Fees",
@@ -48,8 +48,8 @@ const ShippingPolicy = () => {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SEO
-        title="Shipping Policy | Techify Store Africa"
-        description="Learn about Techify Store Africa's shipping policy - payment, processing times, delivery timeframes, fees, tracking and failed deliveries."
+        title="Shipping Policy | Techify Printers"
+        description="Learn about Techify Printers's shipping policy - payment, processing times, delivery timeframes, fees, tracking and failed deliveries."
         canonical="/policies/shipping-policy"
       />
       <Navbar />
