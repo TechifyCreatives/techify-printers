@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/Navbar";
 import { HeroCarousel } from "@/components/HeroCarousel";
-import { HowItWorks } from "@/components/HowItWorks";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -365,7 +364,6 @@ export default function Index() {
 
       <HeroCarousel />
 
-      <HowItWorks />
 
       <div className="container mx-auto px-4 py-12">
         <section className="mb-12">
