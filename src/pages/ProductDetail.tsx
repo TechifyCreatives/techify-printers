@@ -304,15 +304,11 @@ export default function ProductDetail() {
   const productCondition = formatProductCondition(product.condition);
 
   const handleAddToCart = () => {
-    addItem({
-      id: product.id,
-      sku: selectedVariantSku || undefined,
-      name: product.name,
-      price: finalPrice,
-      image: images[selectedImageIndex] || images[0],
-      quantity: quantity,
-      variantAttributes: selectedVariants,
-    });
+    // Pricing is set in the configurator below (per-product, live). Send the
+    // customer there so they add at the correct configured price, never the base.
+    const el = document.getElementById("configure");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    toast.message("Set your options below to get the exact price, then add to cart.");
   };
 
   const handleBuyNow = () => {
@@ -328,7 +324,7 @@ export default function ProductDetail() {
     navigate("/checkout");
   };
 
-  const productUrl = `https://www.techifystore.africa/products/${product.id}`;
+  const productUrl = `https://techify-printers.vercel.app/products/${product.id}`;
   const variantSummary = Object.entries(selectedVariants || {})
     .filter(([, value]) => Boolean(value))
     .map(([key, value]) => `${key}: ${value}`)
@@ -389,7 +385,7 @@ export default function ProductDetail() {
         keywords={`${product.name} price in Kenya, buy ${product.name} Nairobi, ${product.brand ? `${product.brand} laptops Kenya, ${product.brand} price in Kenya, ` : ""}Techify Printers Africa`}
         ogImage={product.images?.[0]}
         ogType="product"
-        canonical={`https://www.techifystore.africa/products/${product.id}`}
+        canonical={`https://techify-printers.vercel.app/products/${product.id}`}
         jsonLd={[
           buildProductSchema({
             id: product.id,
@@ -630,7 +626,9 @@ export default function ProductDetail() {
             />
 
             {/* Print order configurator */}
-            <PrintOrderPanel product={product} />
+            <div id="configure" className="scroll-mt-24">
+              <PrintOrderPanel product={product} />
+            </div>
 
             <Separator />
 
@@ -771,15 +769,6 @@ export default function ProductDetail() {
                     <Share2 className="h-4 w-4" />
                   </Button>
                 </div>
-                <Button
-                  variant="secondary"
-                  className="w-full rounded-full bg-amber-400 hover:bg-amber-500 text-black"
-                  onClick={handleBuyNow}
-                  disabled={finalStock === 0}
-                >
-                  <Zap className="mr-2 h-4 w-4" />
-                  Buy Now
-                </Button>
               </div>
 
               <Separator />
