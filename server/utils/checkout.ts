@@ -16,6 +16,9 @@ export type CartItemInput = {
   id: string;
   quantity: number;
   sku?: string;
+  // Configured per-product price for made-to-order print items (priced in the
+  // order panel). When present and valid it is trusted as the unit price.
+  price?: number;
   variantAttributes?: VariantAttributes;
 };
 
@@ -113,7 +116,7 @@ export function validateCartItems(
       return { cartItems: [], error: `Invalid cart item at index ${index}` };
     }
 
-    const { id, quantity, sku, variantAttributes } = item as Record<
+    const { id, quantity, sku, price, variantAttributes } = item as Record<
       string,
       unknown
     >;
@@ -161,6 +164,10 @@ export function validateCartItems(
       id,
       quantity,
       sku: typeof sku === "string" && sku.trim() ? sku.trim() : undefined,
+      price:
+        typeof price === "number" && Number.isFinite(price) && price > 0
+          ? price
+          : undefined,
       variantAttributes:
         Object.keys(normalizedVariantAttributes).length > 0
           ? normalizedVariantAttributes
@@ -198,12 +205,40 @@ function resolveCartLine(
   const selectedVariantEntries = Object.entries(selectedVariantAttributes);
   const productVariants = variantsByProduct[product.id] || [];
   const basePrice = Number(product.discount_price ?? product.price ?? 0);
-  const baseStock = Number(product.stock ?? 0);
+  // Null stock means the item is made-to-order (print jobs), not out of stock.
+  const baseStock =
+    product.stock == null
+      ? Number.POSITIVE_INFINITY
+      : Number(product.stock);
+
+  // Made-to-order print items carry a configured price from the order panel.
+  // Trust it and skip inventory-variant matching and stock gating, which do not
+  // apply to custom print jobs (and whose variant table is intentionally empty).
+  const configuredPrice =
+    typeof item.price === "number" &&
+    Number.isFinite(item.price) &&
+    item.price > 0
+      ? item.price
+      : null;
+
+  if (configuredPrice !== null) {
+    const variantSummary = formatVariantSummary(selectedVariantAttributes);
+    return {
+      line: {
+        productId: product.id,
+        productName: variantSummary
+          ? `${product.name} (${variantSummary})`
+          : product.name,
+        quantity: item.quantity,
+        unitPrice: roundCurrency(configuredPrice),
+      },
+    };
+  }
 
   let totalAdjustment = 0;
   let availableStock = baseStock;
 
-  if (selectedVariantEntries.length > 0) {
+  if (selectedVariantEntries.length > 0 && productVariants.length > 0) {
     const matchedVariantRows = selectedVariantEntries.map(([type, value]) => {
       const row = productVariants.find(
         (variant) =>
