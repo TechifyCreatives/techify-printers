@@ -44,8 +44,8 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SEO
-        title="Privacy Policy | Techify Store Africa"
-        description="Learn how Techify Store Africa collects, uses, and protects your personal information."
+        title="Privacy Policy | Techify Printers"
+        description="Learn how Techify Printers collects, uses, and protects your personal information."
         canonical="/policies/privacy-policy"
       />
       <Navbar />
