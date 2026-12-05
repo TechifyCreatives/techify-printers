@@ -105,6 +105,7 @@ export default function ProductDetail() {
     Record<string, string>
   >({});
   const [selectedVariantSku, setSelectedVariantSku] = useState<string | null>(
+  const [configured, setConfigured] = useState<{ total: number; addToCart: () => void } | null>(null);
     null,
   );
 
@@ -302,8 +303,6 @@ export default function ProductDetail() {
         value,
       }));
   const productCondition = formatProductCondition(product.condition);
-
-  const [configured, setConfigured] = useState<{ total: number; addToCart: () => void } | null>(null);
 
   const handleAddToCart = () => {
     // Pricing is set in the configurator below (per-product, live). Send the
@@ -874,4 +873,4 @@ export default function ProductDetail() {
       <Footer />
     </div>
   );
-            }
+           }
