@@ -50,6 +50,7 @@ type SanitizedCartItem = {
   quantity: number;
   sku?: string;
   variantAttributes?: Record<string, string>;
+  price?: number;
 };
 
 type CheckoutQuote = {
@@ -110,6 +111,7 @@ function validateCartItems(items: CartItem[]) {
       quantity: item.quantity,
       sku: item.sku,
       variantAttributes: item.variantAttributes,
+      price: typeof item.price === "number" && isFinite(item.price) && item.price > 0 ? item.price : undefined,
     });
   }
 
@@ -1196,4 +1198,4 @@ export default function Checkout() {
       </div>
     </div>
   );
-}
+                      }
