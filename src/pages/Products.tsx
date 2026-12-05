@@ -67,9 +67,99 @@ interface Product {
 // Page titles and descriptions built around what Kenyan shoppers search for.
 const CATEGORY_SEO: Record<string, { title: string; description: string; keywords: string }> = {
   all: {
-    title: "Printing Services in Kenya | Techify Printers",
+    title: "Printing Services in Kenya",
     description: "Business cards, banners, signage, branding and promotional printing across Kenya. Order on WhatsApp or pay with M-Pesa.",
     keywords: "printing Kenya, business cards, banners, signage, branding, Nairobi printing, Techify Printers",
+  },
+  "business-cards": {
+    title: "Business Cards in Kenya",
+    description: "Business cards in matte, gloss and spot UV finishes in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "business cards Kenya, business cards printing Nairobi, Techify Printers",
+  },
+  "flyers": {
+    title: "Flyers in Kenya",
+    description: "Flyers and brochures in A6, A5 and A4 in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "flyers Kenya, flyers printing Nairobi, Techify Printers",
+  },
+  "posters": {
+    title: "Posters in Kenya",
+    description: "Posters from A3 up to A0 in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "posters Kenya, posters printing Nairobi, Techify Printers",
+  },
+  "banners": {
+    title: "Banners in Kenya",
+    description: "Roll up, pull up, popup and PVC banners in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "banners Kenya, banners printing Nairobi, Techify Printers",
+  },
+  "events-display": {
+    title: "Events Display in Kenya",
+    description: "Backdrops, pop up stands and event displays in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "events display Kenya, events display printing Nairobi, Techify Printers",
+  },
+  "branded-apparel": {
+    title: "Branded Apparel in Kenya",
+    description: "Branded t-shirts, hoodies and staff uniforms in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "branded apparel Kenya, branded apparel printing Nairobi, Techify Printers",
+  },
+  "t-shirts": {
+    title: "T-Shirts in Kenya",
+    description: "Custom printed and branded t-shirts in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "t-shirts Kenya, t-shirts printing Nairobi, Techify Printers",
+  },
+  "mugs-drinkware": {
+    title: "Mugs & Drinkware in Kenya",
+    description: "Branded mugs, flasks and water bottles in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "mugs and drinkware Kenya, mugs and drinkware printing Nairobi, Techify Printers",
+  },
+  "stickers-vehicle-branding": {
+    title: "Stickers & Vehicle Branding in Kenya",
+    description: "Stickers, labels and full vehicle branding in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "stickers and vehicle branding Kenya, stickers and vehicle branding printing Nairobi, Techify Printers",
+  },
+  "signage": {
+    title: "Signage in Kenya",
+    description: "3D signs, sign boards and directional signage in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "signage Kenya, signage printing Nairobi, Techify Printers",
+  },
+  "stationery": {
+    title: "Stationery in Kenya",
+    description: "Letterheads, receipt books and company stationery in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "stationery Kenya, stationery printing Nairobi, Techify Printers",
+  },
+  "booklets-magazines": {
+    title: "Booklets & Magazines in Kenya",
+    description: "Booklets, magazines and company profiles in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "booklets and magazines Kenya, booklets and magazines printing Nairobi, Techify Printers",
+  },
+  "packaging-labels": {
+    title: "Packaging & Labels in Kenya",
+    description: "Custom boxes, packaging and product labels in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "packaging and labels Kenya, packaging and labels printing Nairobi, Techify Printers",
+  },
+  "photo-printing-framing": {
+    title: "Photo Printing & Framing in Kenya",
+    description: "Photo printing and framing in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "photo printing and framing Kenya, photo printing and framing printing Nairobi, Techify Printers",
+  },
+  "promotional-items": {
+    title: "Promotional Items in Kenya",
+    description: "Branded pens, gifts and promotional items in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "promotional items Kenya, promotional items printing Nairobi, Techify Printers",
+  },
+  "graphic-design": {
+    title: "Graphic Design in Kenya",
+    description: "Logo design and graphic design services in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "graphic design Kenya, graphic design printing Nairobi, Techify Printers",
+  },
+  "digital-printing": {
+    title: "Digital Printing in Kenya",
+    description: "Fast digital printing for short runs in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "digital printing Kenya, digital printing printing Nairobi, Techify Printers",
+  },
+  "election-printing": {
+    title: "Election Printing in Kenya",
+    description: "Campaign posters, t-shirts and election materials in Kenya. Upload your artwork, pay with M-Pesa, fast delivery to all 47 counties.",
+    keywords: "election printing Kenya, election printing printing Nairobi, Techify Printers",
   },
 };
 CATEGORY_SEO.printers = CATEGORY_SEO["printers-scanners"];
