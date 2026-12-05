@@ -1,4 +1,4 @@
-// All 47 counties of Kenya, used for the /laptops-in/:county landing pages,
+// All 47 counties of Kenya, used for the /printing-in/:county landing pages,
 // the sitemap and the checkout county picker.
 export type KenyaCounty = { name: string; slug: string; towns: string };
 
