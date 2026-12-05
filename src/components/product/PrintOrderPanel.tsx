@@ -47,7 +47,7 @@ interface PrintOrderProduct {
   sku?: string | null;
   pricing_config?: Pske | null;
 }
-interface PrintOrderPanelProps { product: PrintOrderProduct | null; }
+interface PrintOrderPanelProps { product: PrintOrderProduct | null; ; onStateChange?: (s: { total: number; addToCart: () => void }) => void }
 
 const DELIVERY = [
   { label: "Pickup, Techify Printers Nairobi CBD", price: 0 },
@@ -67,7 +67,7 @@ function chip(active: boolean): string {
 }
 function num(v: unknown, d = 0): number { const n = Number(v); return isFinite(n) ? n : d; }
 
-export function PrintOrderPanel({ product }: PrintOrderPanelProps) {
+export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps) {
   // ProductDetail may pass a trimmed product without pricing_config; fetch it when missing.
   const [fetchedCfg, setFetchedCfg] = useState<Pske | null>(null);
   useEffect(() => {
@@ -226,6 +226,10 @@ export function PrintOrderPanel({ product }: PrintOrderPanelProps) {
     });
     toast.success("Added to cart, " + money(total));
   };
+
+  useEffect(() => {
+    onStateChange?.({ total, addToCart });
+  }, [total]);
 
   const orderText = useMemo(() => {
     const rows = ["Hi Techify Printers, I would like to order:", "Product: " + (product ? product.name : "")];
@@ -416,4 +420,4 @@ export function PrintOrderPanel({ product }: PrintOrderPanelProps) {
       </div>
     </section>
   );
-}
+                                                  }
