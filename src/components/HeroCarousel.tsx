@@ -165,7 +165,9 @@ export const HeroCarousel = () => {
               <CarouselItem key={slide.id}>
                 <div className="overflow-hidden rounded-2xl bg-[#e7f1fb]">
                   <div className="md:relative">
-                    {/* Text block: stacked above the products on mobile, centered over the banner on desktop */}
+                    {/* Image on top on mobile; full banner behind the centered text on desktop */}
+                    {image}
+                    {/* Text block: below the products on mobile, centered over the banner on desktop */}
                     <div className="px-5 py-7 text-center md:absolute md:inset-0 md:z-10 md:flex md:flex-col md:items-center md:justify-center md:px-10 md:py-0">
                       <div className="mx-auto max-w-2xl">
                         {slide.eyebrow && (
@@ -201,7 +203,6 @@ export const HeroCarousel = () => {
                         )}
                       </div>
                     </div>
-                    {image}
                   </div>
                 </div>
               </CarouselItem>
