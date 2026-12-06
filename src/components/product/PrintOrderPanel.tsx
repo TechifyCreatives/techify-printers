@@ -8,7 +8,6 @@ import { useCart } from "@/hooks/useCart";
 import { toast } from "sonner";
 import { ShoppingCart } from "lucide-react";
 
-// Pricing config imported verbatim from printshop (the "pske" object).
 type Choice = { label: string; price_modifier: number };
 type OptionGroup = { name: string; type?: string; required?: boolean; choices: Choice[] };
 type Tier = { quantity: number; label?: string; price: number };
@@ -49,11 +48,6 @@ interface PrintOrderProduct {
 }
 interface PrintOrderPanelProps { product: PrintOrderProduct | null; onStateChange?: (s: { total: number; addToCart: () => void }) => void }
 
-const DELIVERY = [
-  { label: "Pickup, Techify Printers Nairobi CBD", price: 0 },
-  { label: "Nairobi delivery (same or next day)", price: 300 },
-  { label: "Countrywide courier (1 to 3 days)", price: 500 },
-];
 const TURNAROUNDS = [
   { label: "Standard, 3 days", add: 0 },
   { label: "Express, 2 days", add: 500 },
@@ -66,9 +60,14 @@ function chip(active: boolean): string {
     (active ? "border-primary bg-primary text-primary-foreground" : "hover:border-primary hover:text-primary");
 }
 function num(v: unknown, d = 0): number { const n = Number(v); return isFinite(n) ? n : d; }
+function variantHeading(label: string): string {
+  return label.split(",").map(p => { const i = p.indexOf(":"); return (i >= 0 ? p.slice(0, i) : "Option").trim(); }).join(" / ");
+}
+function variantValues(label: string): string {
+  return label.split(",").map(p => { const i = p.indexOf(":"); return (i >= 0 ? p.slice(i + 1) : p).trim(); }).filter(Boolean).join(" / ");
+}
 
 export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps) {
-  // ProductDetail may pass a trimmed product without pricing_config; fetch it when missing.
   const [fetchedCfg, setFetchedCfg] = useState<Pske | null>(null);
   useEffect(() => {
     if (!product || product.pricing_config) { setFetchedCfg(null); return; }
@@ -94,21 +93,17 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
 
   const { addItem } = useCart();
 
-  // shared state
-  const [selOpt, setSelOpt] = useState<Record<string, number>>({}); // option name -> choice index
-  const [delivery, setDelivery] = useState(0);
+  const [selOpt, setSelOpt] = useState<Record<string, number>>({});
   const [turnaround, setTurnaround] = useState(0);
   const [fileName, setFileName] = useState("");
   const [fileUrl, setFileUrl] = useState("");
   const [uploading, setUploading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // mode-specific state
   const [width, setWidth] = useState<number>(sizeCalc ? sizeCalc.min_width : 1);
   const [height, setHeight] = useState<number>(sizeCalc ? sizeCalc.min_height : 1);
   const [qty, setQty] = useState<number>(1);
   const [runIdx, setRunIdx] = useState(0);
-  // book
   const [bookSize, setBookSize] = useState(0);
   const [colorMode, setColorMode] = useState<"color" | "bw">("color");
   const [pages, setPages] = useState(8);
@@ -130,10 +125,8 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
     return sum;
   }, [options, selOpt]);
 
-  // ---- price per piece and subtotal by mode ----
   let perPiece = 0;
   let subtotal = 0;
-  let qtyForCart = qty;
 
   if (mode === "size" && sizeCalc) {
     const area = Math.max(0, width) * Math.max(0, height);
@@ -151,7 +144,6 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
   } else if (mode === "tiered" && runs) {
     const group = runs[runIdx] || runs[0];
     const tiers = (group.tiers || []).slice().sort((a, b) => a.quantity - b.quantity);
-    // exact tier match, else per-unit from the largest tier at or below qty
     let tierTotal = 0;
     const exact = tiers.find(t => t.quantity === qty);
     if (exact) { tierTotal = num(exact.price); }
@@ -164,14 +156,12 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
     subtotal = tierTotal + optionMod * Math.max(1, qty);
     perPiece = subtotal / Math.max(1, qty);
   } else {
-    // flat per item
     perPiece = unitPrice + optionMod;
     subtotal = perPiece * Math.max(1, qty);
   }
 
-  const total = Math.round(subtotal + DELIVERY[delivery].price + TURNAROUNDS[turnaround].add);
+  const total = Math.round(subtotal + TURNAROUNDS[turnaround].add);
 
-  // default qty for tiered = first tier quantity
   useEffect(() => {
     if (mode === "tiered" && runs) {
       const t = (runs[runIdx]?.tiers || []).slice().sort((a, b) => a.quantity - b.quantity)[0];
@@ -206,7 +196,10 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
       if (bookCalc.covers[cover]) rows.push("Cover: " + bookCalc.covers[cover].name);
       if (bookCalc.bindings[binding]) rows.push("Binding: " + bookCalc.bindings[binding].name);
     }
-    if (mode === "tiered" && runs) rows.push(runs[runIdx].variation_label);
+    if (mode === "tiered" && runs) {
+      const vl = runs[runIdx].variation_label;
+      rows.push(variantHeading(vl) + ": " + variantValues(vl));
+    }
     options.forEach(o => { const c = o.choices[selOpt[o.name] ?? 0]; if (c) rows.push(o.name + ": " + c.label); });
     rows.push("Quantity: " + qty);
     return rows;
@@ -216,7 +209,6 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
     if (!product) return;
     const attrs: Record<string, string> = {};
     specLines.forEach(l => { const i = l.indexOf(": "); if (i > 0) attrs[l.slice(0, i)] = l.slice(i + 2); });
-    attrs["Delivery"] = DELIVERY[delivery].label;
     attrs["Turnaround"] = TURNAROUNDS[turnaround].label;
     addItem({
       id: product.id, sku: product.sku || undefined, name: product.name,
@@ -234,13 +226,13 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
   const orderText = useMemo(() => {
     const rows = ["Hi Techify Printers, I would like to order:", "Product: " + (product ? product.name : "")];
     specLines.forEach(l => rows.push(l));
-    rows.push("Delivery: " + DELIVERY[delivery].label);
     rows.push("Turnaround: " + TURNAROUNDS[turnaround].label);
-    rows.push("Estimated total: " + money(total) + " (VAT 16% included)");
+    rows.push("Estimated total: " + money(total) + " before delivery (VAT 16% included)");
+    rows.push("Delivery: calculated at checkout");
     if (fileUrl) rows.push("Artwork: " + fileUrl);
     else if (fileName) rows.push("Artwork: " + fileName + " (will attach)");
     return rows.join("\n");
-  }, [product, specLines, delivery, turnaround, total, fileUrl, fileName]);
+  }, [product, specLines, turnaround, total, fileUrl, fileName]);
 
   const waHref = SUPPORT_WHATSAPP_URL + "?text=" + encodeURIComponent(orderText);
 
@@ -254,7 +246,6 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
       <p className="mb-5 text-sm text-muted-foreground">Set your options for an instant price. Upload your artwork, then add to cart or order on WhatsApp. The final quote is confirmed when you place the order.</p>
 
       <div className="space-y-5">
-        {/* SIZE: width + height */}
         {mode === "size" && sizeCalc ? (
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -273,7 +264,6 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
           </div>
         ) : null}
 
-        {/* BOOK */}
         {mode === "book" && bookCalc ? (
           <div className="space-y-4">
             <div>
@@ -314,16 +304,15 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
           </div>
         ) : null}
 
-        {/* TIERED: variation group + quantity tiers */}
         {mode === "tiered" && runs ? (
           <>
             {runs.length > 1 ? (
               <div>
-                <Label className="mb-2 block text-sm font-semibold">{(runs[0].variation_label.split(":")[0] || "Option").trim()}</Label>
+                <Label className="mb-2 block text-sm font-semibold">{variantHeading(runs[0].variation_label)}</Label>
                 <div className="flex flex-wrap gap-2">
                   {runs.map((g, i) => (
                     <button key={g.variation_label} type="button" onClick={() => setRunIdx(i)} className={chip(runIdx === i)}>
-                      {(g.variation_label.split(":")[1] || g.variation_label).trim()}
+                      {variantValues(g.variation_label)}
                     </button>
                   ))}
                 </div>
@@ -343,7 +332,6 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
           </>
         ) : null}
 
-        {/* QUANTITY for size / book / flat */}
         {mode !== "tiered" ? (
           <div className="flex items-center gap-3">
             <Label htmlFor="qty" className="text-sm font-semibold">Quantity</Label>
@@ -351,7 +339,6 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
           </div>
         ) : null}
 
-        {/* OPTIONS (lamination, finishing, etc.) */}
         {options.map(o => (
           <div key={o.name}>
             <Label className="mb-2 block text-sm font-semibold">{o.name}</Label>
@@ -366,17 +353,6 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
           </div>
         ))}
 
-        {/* DELIVERY */}
-        <div>
-          <Label className="mb-2 block text-sm font-semibold">Delivery</Label>
-          <div className="flex flex-wrap gap-2">
-            {DELIVERY.map((d, i) => (
-              <button key={d.label} type="button" onClick={() => setDelivery(i)} className={chip(delivery === i)}>{d.label}{d.price > 0 ? " (+" + money(d.price) + ")" : " (free)"}</button>
-            ))}
-          </div>
-        </div>
-
-        {/* TURNAROUND */}
         <div>
           <Label className="mb-2 block text-sm font-semibold">Turnaround</Label>
           <div className="flex flex-wrap gap-2">
@@ -386,7 +362,6 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
           </div>
         </div>
 
-        {/* ARTWORK */}
         <div>
           <Label className="mb-2 block text-sm font-semibold">Upload artwork</Label>
           <input ref={inputRef} type="file" accept=".pdf,.ai,.png,.jpg,.jpeg,.svg,.eps,.psd,.tiff" onChange={handleFile} className="hidden" />
@@ -403,12 +378,12 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
           <div>
             <div className="text-xs text-muted-foreground">Estimated total</div>
             <div className="text-2xl font-bold">{money(total)}</div>
-            <div className="text-xs text-muted-foreground">VAT 16% included</div>
+            <div className="text-xs text-muted-foreground">Before delivery, VAT 16% included</div>
           </div>
           <div className="text-right text-xs text-muted-foreground">
             {money(subtotal)} print
-            {DELIVERY[delivery].price > 0 ? ", " + money(DELIVERY[delivery].price) + " delivery" : ""}
             {TURNAROUNDS[turnaround].add > 0 ? ", " + money(TURNAROUNDS[turnaround].add) + " " + (turnaround === 1 ? "express" : "rush") : ""}
+            <div>Delivery calculated at checkout</div>
           </div>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -420,4 +395,4 @@ export function PrintOrderPanel({ product, onStateChange }: PrintOrderPanelProps
       </div>
     </section>
   );
-      }
+}
