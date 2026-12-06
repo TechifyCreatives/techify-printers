@@ -1,4 +1,3 @@
-import type { MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,27 +18,21 @@ export type CompactCardProduct = {
 /** Grid used by every product listing: 2 columns on phones, 3 on tablets, 4 on desktop. */
 export const PRODUCT_GRID_CLASS = "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4";
 
-// Compact product card (same proportions as ajabperfumes.com):
-// image, brand, two-line name, price, then Add to Cart and WhatsApp side by side.
+// Compact product card: image, brand, two-line name, price, then Choose options and WhatsApp.
+// Printing is priced per specification, so the card sends shoppers to the product page to
+// configure and get the correct price instead of quick-adding a base price.
 export function ProductCard({
   product,
-  onAddToCart,
 }: {
   product: CompactCardProduct;
-  onAddToCart: (product: CompactCardProduct) => void;
+  onAddToCart?: (product: CompactCardProduct) => void;
 }) {
   const price = product.discount_price || product.price;
   const outOfStock = product.stock === 0;
 
-  const handleAdd = (event: MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    event.stopPropagation();
-    onAddToCart(product);
-  };
-
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-shadow duration-300 hover:shadow-xl sm:rounded-2xl">
-      <Link to={`/products/${product.id}`} className="relative block aspect-square overflow-hidden bg-white">
+      <Link to={"/products/" + product.id} className="relative block aspect-square overflow-hidden bg-white">
         {product.images?.[0] ? (
           <img
             src={product.images[0]}
@@ -49,7 +42,7 @@ export function ProductCard({
             className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-105 sm:p-3"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-3xl text-muted-foreground">💻</div>
+          <div className="flex h-full items-center justify-center text-3xl text-muted-foreground">🖨️</div>
         )}
         <ProductConditionBadge className="absolute left-2 top-2 text-[10px]" condition={product.condition} />
         {outOfStock ? (
@@ -60,7 +53,7 @@ export function ProductCard({
       </Link>
 
       <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
-        <Link to={`/products/${product.id}`} className="block">
+        <Link to={"/products/" + product.id} className="block">
           <div className="mb-0.5 truncate text-[10px] font-bold uppercase tracking-wider text-primary sm:text-[11px]">
             {product.brand || "Techify"}
           </div>
@@ -71,7 +64,7 @@ export function ProductCard({
 
         <div className="mt-2 border-t pt-2 sm:mt-3 sm:pt-3">
           <div className="mb-2 flex flex-wrap items-baseline gap-x-2">
-            <span className="text-[14px] font-bold leading-tight sm:text-base">KSh {Number(price).toLocaleString()}</span>
+            <span className="text-[14px] font-bold leading-tight sm:text-base">From KSh {Number(price).toLocaleString()}</span>
             {product.discount_price ? (
               <span className="text-[11px] text-muted-foreground line-through">
                 KSh {Number(product.price).toLocaleString()}
@@ -79,17 +72,27 @@ export function ProductCard({
             ) : null}
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <Button
-              size="sm"
-              aria-label="Add to cart"
-              className="h-8 flex-1 rounded-lg px-2 text-xs sm:h-9 sm:text-sm"
-              onClick={handleAdd}
-              disabled={outOfStock}
-            >
-              <ShoppingCart className="h-4 w-4 sm:mr-1.5" />
-              <span className="hidden sm:inline">Add to Cart</span>
-              <span className="ml-1 sm:hidden">Add</span>
-            </Button>
+            {outOfStock ? (
+              <Button
+                size="sm"
+                disabled
+                className="h-8 flex-1 rounded-lg px-2 text-xs sm:h-9 sm:text-sm"
+              >
+                Sold out
+              </Button>
+            ) : (
+              <Button
+                asChild
+                size="sm"
+                className="h-8 flex-1 rounded-lg px-2 text-xs sm:h-9 sm:text-sm"
+              >
+                <Link to={"/products/" + product.id} aria-label={"Choose options for " + product.name}>
+                  <ShoppingCart className="h-4 w-4 sm:mr-1.5" />
+                  <span className="hidden sm:inline">Choose options</span>
+                  <span className="ml-1 sm:hidden">Order</span>
+                </Link>
+              </Button>
+            )}
             <WhatsAppOrderButton
               variant="icon"
               className="h-8 w-8 rounded-lg sm:h-9 sm:w-9"
