@@ -126,29 +126,25 @@ export const HeroCarousel = () => {
               slide.title || slide.subtitle || slide.description || slide.eyebrow,
             );
 
-            const image = (
-              <picture>
-                {slide.mobile_image_url && (
-                  <source media="(max-width: 767px)" srcSet={slide.mobile_image_url} />
-                )}
-                <img
-                  src={slide.image_url}
-                  alt={slide.title || "Hero slide " + (index + 1)}
-                  className="block aspect-[3/1] w-full object-cover"
-                  width={1920}
-                  height={640}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  decoding={index === 0 ? "sync" : "async"}
-                  fetchPriority={index === 0 ? "high" : "low"}
-                />
-              </picture>
-            );
-
             if (!hasText) {
               return (
                 <CarouselItem key={slide.id}>
                   <div className="relative overflow-hidden rounded-2xl">
-                    {image}
+                    <picture>
+                      {slide.mobile_image_url && (
+                        <source media="(max-width: 767px)" srcSet={slide.mobile_image_url} />
+                      )}
+                      <img
+                        src={slide.image_url}
+                        alt={slide.title || "Hero slide " + (index + 1)}
+                        className="block aspect-[3/1] w-full object-cover"
+                        width={1920}
+                        height={640}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        decoding={index === 0 ? "sync" : "async"}
+                        fetchPriority={index === 0 ? "high" : "low"}
+                      />
+                    </picture>
                     {slide.cta_link ? (
                       <Link
                         to={slide.cta_link}
@@ -163,45 +159,56 @@ export const HeroCarousel = () => {
 
             return (
               <CarouselItem key={slide.id}>
-                <div className="overflow-hidden rounded-2xl bg-[#e7f1fb]">
-                  <div className="md:relative">
-                    {/* Image on top on mobile; full banner behind the centered text on desktop */}
-                    {image}
-                    {/* Text block: below the products on mobile, centered over the banner on desktop */}
-                    <div className="px-5 py-7 text-center md:absolute md:inset-0 md:z-10 md:flex md:flex-col md:items-center md:justify-center md:px-10 md:py-0">
-                      <div className="mx-auto max-w-2xl">
-                        {slide.eyebrow && (
-                          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#00196a] sm:text-sm">
-                            {slide.eyebrow}
-                          </p>
-                        )}
-                        {slide.title && (
-                          <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-[#00196a] sm:text-4xl md:text-5xl">
-                            {slide.title}
-                          </h2>
-                        )}
-                        {slide.subtitle && (
-                          <p className="mt-2 text-lg font-semibold text-[#00196a] md:text-2xl">
-                            {slide.subtitle}
-                          </p>
-                        )}
-                        {slide.description && (
-                          <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-[#00196a] sm:text-base md:text-lg">
-                            {slide.description}
-                          </p>
-                        )}
-                        {slide.cta_text && slide.cta_link && (
-                          <div className="mt-5 flex justify-center md:mt-7">
-                            <Button
-                              asChild
-                              size="lg"
-                              className="rounded-lg bg-[#1746d4] px-8 py-6 text-base font-bold text-white shadow-md hover:bg-[#1238b0]"
-                            >
-                              <Link to={slide.cta_link}>{slide.cta_text}</Link>
-                            </Button>
-                          </div>
-                        )}
-                      </div>
+                <div className="relative overflow-hidden rounded-2xl bg-[#e7f1fb] md:aspect-[3/1]">
+                  {/* Banner image fills the hero on every screen; the wording sits over it, as on desktop */}
+                  <picture>
+                    {slide.mobile_image_url && (
+                      <source media="(max-width: 767px)" srcSet={slide.mobile_image_url} />
+                    )}
+                    <img
+                      src={slide.image_url}
+                      alt={slide.title || "Hero slide " + (index + 1)}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      width={1920}
+                      height={640}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding={index === 0 ? "sync" : "async"}
+                      fetchPriority={index === 0 ? "high" : "low"}
+                    />
+                  </picture>
+                  <div className="relative z-10 flex min-h-[340px] flex-col items-center justify-center px-5 py-10 text-center md:h-full md:min-h-0 md:px-10 md:py-0">
+                    <div className="mx-auto max-w-2xl">
+                      {slide.eyebrow && (
+                        <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#00196a] sm:text-sm">
+                          {slide.eyebrow}
+                        </p>
+                      )}
+                      {slide.title && (
+                        <h2 className="text-3xl font-extrabold leading-[1.05] tracking-tight text-[#00196a] sm:text-4xl md:text-5xl">
+                          {slide.title}
+                        </h2>
+                      )}
+                      {slide.subtitle && (
+                        <p className="mt-2 text-lg font-semibold text-[#00196a] md:text-2xl">
+                          {slide.subtitle}
+                        </p>
+                      )}
+                      {slide.description && (
+                        <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-[#00196a] sm:text-base md:text-lg">
+                          {slide.description}
+                        </p>
+                      )}
+                      {slide.cta_text && slide.cta_link && (
+                        <div className="mt-5 flex justify-center md:mt-7">
+                          <Button
+                            asChild
+                            size="lg"
+                            className="rounded-lg bg-[#1746d4] px-8 py-6 text-base font-bold text-white shadow-md hover:bg-[#1238b0]"
+                          >
+                            <Link to={slide.cta_link}>{slide.cta_text}</Link>
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
