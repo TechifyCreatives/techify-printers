@@ -328,7 +328,7 @@ export default function ProductDetail() {
     navigate("/checkout");
   };
 
-  const productUrl = `https://techify-printers.vercel.app/products/${product.id}`;
+  const productUrl = `https://www.techifyprinters.co.ke/products/${product.id}`;
   const variantSummary = Object.entries(selectedVariants || {})
     .filter(([, value]) => Boolean(value))
     .map(([key, value]) => `${key}: ${value}`)
@@ -389,7 +389,7 @@ export default function ProductDetail() {
         keywords={`${product.name} price in Kenya, buy ${product.name} Nairobi, ${product.brand ? `${product.brand} laptops Kenya, ${product.brand} price in Kenya, ` : ""}Techify Printers Africa`}
         ogImage={product.images?.[0]}
         ogType="product"
-        canonical={`https://techify-printers.vercel.app/products/${product.id}`}
+        canonical={`https://www.techifyprinters.co.ke/products/${product.id}`}
         jsonLd={[
           buildProductSchema({
             id: product.id,

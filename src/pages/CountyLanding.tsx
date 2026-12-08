@@ -23,7 +23,7 @@ type CatalogProduct = {
   categoryName?: string | null;
 };
 
-const BASE_URL = "https://techify-printers.vercel.app";
+const BASE_URL = "https://www.techifyprinters.co.ke";
 
 export default function CountyLanding() {
   const { county: countySlug } = useParams();

@@ -6,4 +6,4 @@ export const SUPPORT_WHATSAPP_URL = `https://wa.me/${SUPPORT_WHATSAPP_NUMBER}`;
 export const DEALS_PAGE_PATH = "/category/deals";
 
 export const BRAND_NAME = "Techify Printers";
-export const BRAND_DOMAIN = "techify-printers.vercel.app";
+export const BRAND_DOMAIN = "www.techifyprinters.co.ke";

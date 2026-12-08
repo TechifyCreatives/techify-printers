@@ -3,7 +3,7 @@ import { supabaseAdmin } from "../server/utils/supabase.js";
 
 // Dynamic sitemap: every product, every category and the 47 county landing pages.
 // Served at /products-sitemap.xml (see vercel.json) and listed in robots.txt.
-const BASE_URL = "https://techify-printers.vercel.app";
+const BASE_URL = "https://www.techifyprinters.co.ke";
 
 const CATEGORY_SLUGS = ["business-cards", "flyers", "posters", "banners", "events-display", "branded-apparel", "t-shirts", "mugs-drinkware", "stickers-vehicle-branding", "signage", "stationery", "booklets-magazines", "packaging-labels", "photo-printing-framing", "promotional-items", "graphic-design", "digital-printing", "election-printing"];
 

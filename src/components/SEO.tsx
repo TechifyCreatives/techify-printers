@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 const SITE_NAME = "Techify Printers";
-const BASE_URL = "https://techify-printers.vercel.app";
+const BASE_URL = "https://www.techifyprinters.co.ke";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/android-chrome-512x512.png`;
 
 interface SEOProps {

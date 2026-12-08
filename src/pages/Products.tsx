@@ -459,8 +459,8 @@ export default function Products() {
         keywords={seoMeta.keywords}
         canonical={
           resolvedCategory
-            ? `https://techify-printers.vercel.app/category/${resolvedCategory.slug}`
-            : "https://techify-printers.vercel.app/products"
+            ? `https://www.techifyprinters.co.ke/category/${resolvedCategory.slug}`
+            : "https://www.techifyprinters.co.ke/products"
         }
         jsonLd={
           resolvedCategory

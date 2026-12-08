@@ -5,7 +5,7 @@
  * in an @graph array under https://schema.org).
  */
 
-const BASE_URL = "https://techify-printers.vercel.app";
+const BASE_URL = "https://www.techifyprinters.co.ke";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 

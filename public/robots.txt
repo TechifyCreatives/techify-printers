@@ -1,4 +1,4 @@
-# Techify Printers (techify-printers.vercel.app)
+# Techify Printers (www.techifyprinters.co.ke)
 User-agent: *
 Allow: /
 
@@ -10,5 +10,5 @@ Disallow: /wishlist
 Disallow: /login
 Disallow: /admin
 
-Sitemap: https://techify-printers.vercel.app/sitemap.xml
-Sitemap: https://techify-printers.vercel.app/products-sitemap.xml
+Sitemap: https://www.techifyprinters.co.ke/sitemap.xml
+Sitemap: https://www.techifyprinters.co.ke/products-sitemap.xml
