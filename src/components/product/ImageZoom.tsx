@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { useState, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +45,7 @@ export function ImageZoom({ src, alt, className }: ImageZoomProps) {
     >
       {/* Base image */}
       <img
-        src={src}
+        src={optimizedImage(src, 960)} onError={imageFallback(src)}
         alt={alt}
         className="w-full h-full object-contain transition-opacity"
         style={{ opacity: isZooming ? 0 : 1 }}
