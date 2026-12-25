@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { WhatsAppOrderButton } from "@/components/WhatsAppOrderButton";
 // src/components/TrendingProducts.tsx
 
@@ -77,7 +78,8 @@ export const TrendingProducts = ({
                   <div className="aspect-square overflow-hidden bg-muted/40">
                     {product.images?.[0] ? (
                       <img
-                        src={product.images[0]}
+                        src={optimizedImage(product.images[0], 480)}
+                onError={imageFallback(product.images[0])}
                         alt={product.name || "Product image"}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"

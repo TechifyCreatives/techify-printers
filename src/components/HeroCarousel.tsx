@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage, optimizedSrcSet } from "@/lib/image";
 import {
   Carousel,
   CarouselContent,
@@ -135,7 +136,10 @@ export const HeroCarousel = () => {
                         <source media="(max-width: 767px)" srcSet={slide.mobile_image_url} />
                       )}
                       <img
-                        src={slide.image_url}
+                        src={optimizedImage(slide.image_url, 1280)}
+                      srcSet={optimizedSrcSet(slide.image_url, [640, 960, 1280, 1920])}
+                      sizes="100vw"
+                      onError={imageFallback(slide.image_url)}
                         alt={slide.title || "Hero slide " + (index + 1)}
                         className="block aspect-[3/1] w-full object-cover"
                         width={1920}
@@ -166,7 +170,10 @@ export const HeroCarousel = () => {
                       <source media="(max-width: 767px)" srcSet={slide.mobile_image_url} />
                     )}
                     <img
-                      src={slide.image_url}
+                      src={optimizedImage(slide.image_url, 1280)}
+                      srcSet={optimizedSrcSet(slide.image_url, [640, 960, 1280, 1920])}
+                      sizes="100vw"
+                      onError={imageFallback(slide.image_url)}
                       alt={slide.title || "Hero slide " + (index + 1)}
                       className="absolute inset-0 h-full w-full object-cover"
                       width={1920}
