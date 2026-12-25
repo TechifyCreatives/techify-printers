@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { Navbar } from "@/components/Navbar";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { useCallback, useEffect, useState } from "react";
@@ -409,9 +410,10 @@ export default function Index() {
                         <div className="aspect-[4/3] overflow-hidden bg-muted">
                           <img
                             src={
-                              category.image_url || CATEGORY_PLACEHOLDER_IMAGE
+                              optimizedImage(category.image_url || CATEGORY_PLACEHOLDER_IMAGE, 640)
                             }
                             alt={category.name}
+                        onError={imageFallback(category.image_url || CATEGORY_PLACEHOLDER_IMAGE)}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             loading="lazy"
                             decoding="async"

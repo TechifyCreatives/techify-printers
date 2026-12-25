@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ShoppingCart, Truck, ShieldCheck, Smartphone, MapPin } from "lucide-react";
@@ -172,7 +173,8 @@ export default function CountyLanding() {
                       <Link to={`/products/${product.id}`} className="block aspect-square bg-muted">
                         {product.images?.[0] ? (
                           <img
-                            src={product.images[0]}
+                            src={optimizedImage(product.images[0], 480)}
+                onError={imageFallback(product.images[0])}
                             alt={product.name}
                             loading="lazy"
                             className="h-full w-full object-contain p-2"

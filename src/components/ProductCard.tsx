@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,8 @@ export function ProductCard({
       <Link to={"/products/" + product.id} className="relative block aspect-square overflow-hidden bg-white">
         {product.images?.[0] ? (
           <img
-            src={product.images[0]}
+            src={optimizedImage(product.images[0], 480)}
+                onError={imageFallback(product.images[0])}
             alt={product.name}
             loading="lazy"
             decoding="async"
