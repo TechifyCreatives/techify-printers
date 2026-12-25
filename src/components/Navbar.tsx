@@ -77,14 +77,19 @@ export const Navbar = () => {
 
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between gap-2 py-3 sm:gap-4 md:py-4">
-          <Link to="/" className="flex flex-shrink-0 items-center gap-2">
-            <div className="flex max-w-[15rem] flex-col sm:max-w-none">
+          <div className="flex max-w-[15rem] flex-shrink-0 flex-col sm:max-w-none">
+            <Link to="/" className="flex items-center gap-2">
               <BrandLogo imageClassName="h-12 max-w-[12.5rem] sm:h-14 sm:max-w-[15rem] lg:h-16 lg:max-w-[17rem]" />
-              <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.16em] text-muted-foreground sm:block">
-                A subsidiary of Techify Creatives Limited
-              </span>
-            </div>
-          </Link>
+            </Link>
+            <a
+              href="https://www.techifycreatives.com/?utm_source=techifyprinters.co.ke&utm_medium=referral&utm_campaign=techify-group"
+              target="_blank"
+              rel="noopener"
+              className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.16em] text-muted-foreground hover:text-primary hover:underline sm:block"
+            >
+              A subsidiary of Techify Creatives Limited
+            </a>
+          </div>
 
           <SmartSearch className="hidden max-w-xl flex-1 md:block" />
 
