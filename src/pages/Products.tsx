@@ -511,7 +511,7 @@ export default function Products() {
                   href={`${SUPPORT_WHATSAPP_URL}?text=${encodeURIComponent(`Hello Techify, do you have: ${searchQuery}?`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#128C7E] underline"
+                  className="font-semibold text-[#0E7A6D] underline"
                 >
                   Ask us on WhatsApp
                 </a>{" "}

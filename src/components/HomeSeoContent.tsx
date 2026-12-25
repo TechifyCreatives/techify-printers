@@ -116,7 +116,7 @@ export function HomeSeoContent() {
           <p>
             Send us a print ready design or let our team lay out your artwork, and we share a proof before printing. Pay
             with M-Pesa at checkout without creating an account, or{" "}
-            <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-[#128C7E] hover:underline">
+            <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0E7A6D] hover:underline">
               order on WhatsApp
             </a>
             . We deliver the same day within Nairobi and countrywide to Mombasa, Kisumu, Nakuru, Eldoret and every other county.
