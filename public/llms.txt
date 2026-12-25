@@ -1,0 +1,40 @@
+# Techify Printers
+
+> Techify Printers (www.techifyprinters.co.ke) is an online printing company in Nairobi, Kenya. It prints business cards, flyers, posters, banners, signage, branded apparel and t-shirts, stickers, vehicle branding, stationery and promotional items, with fast turnaround and M-Pesa payment.
+
+Techify Printers is a subsidiary of Techify Creatives Limited, a creative, software, digital marketing and IT company based in Nairobi, Kenya.
+
+## Main pages
+
+- [Home](https://www.techifyprinters.co.ke/): featured print products and categories
+- [All products](https://www.techifyprinters.co.ke/products): the full print catalogue with prices
+
+## Product categories
+
+- [Business Cards](https://www.techifyprinters.co.ke/category/business-cards)
+- [Flyers](https://www.techifyprinters.co.ke/category/flyers)
+- [Posters](https://www.techifyprinters.co.ke/category/posters)
+- [Banners](https://www.techifyprinters.co.ke/category/banners)
+- [Events Display](https://www.techifyprinters.co.ke/category/events-display)
+- [Branded Apparel](https://www.techifyprinters.co.ke/category/branded-apparel)
+- [T Shirts](https://www.techifyprinters.co.ke/category/t-shirts)
+- [Mugs Drinkware](https://www.techifyprinters.co.ke/category/mugs-drinkware)
+- [Stickers Vehicle Branding](https://www.techifyprinters.co.ke/category/stickers-vehicle-branding)
+- [Signage](https://www.techifyprinters.co.ke/category/signage)
+- [Stationery](https://www.techifyprinters.co.ke/category/stationery)
+- [Booklets Magazines](https://www.techifyprinters.co.ke/category/booklets-magazines)
+- [Packaging Labels](https://www.techifyprinters.co.ke/category/packaging-labels)
+- [Photo Printing Framing](https://www.techifyprinters.co.ke/category/photo-printing-framing)
+- [Promotional Items](https://www.techifyprinters.co.ke/category/promotional-items)
+- [Graphic Design](https://www.techifyprinters.co.ke/category/graphic-design)
+- [Digital Printing](https://www.techifyprinters.co.ke/category/digital-printing)
+- [Election Printing](https://www.techifyprinters.co.ke/category/election-printing)
+
+## Techify Group
+
+- [Techify Creatives](https://www.techifycreatives.com/): branding, websites, mobile apps, custom software, digital marketing and IT services
+- [Techify Store Africa](https://www.techifystore.africa/): laptops, printers and computer accessories in Kenya
+
+## More
+
+- [Sitemap](https://www.techifyprinters.co.ke/sitemap.xml)
