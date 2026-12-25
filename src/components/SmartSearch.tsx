@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { Loader2, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -250,7 +251,7 @@ export function SmartSearch({
                     >
                       <div className="h-11 w-11 shrink-0 overflow-hidden rounded-md bg-muted">
                         {product.images?.[0] ? (
-                          <img src={product.images[0]} alt="" className="h-full w-full object-cover" loading="lazy" />
+                          <img src={optimizedImage(product.images[0], 320)} onError={imageFallback(product.images[0])} alt="" className="h-full w-full object-cover" loading="lazy" />
                         ) : null}
                       </div>
                       <div className="min-w-0 flex-1">
