@@ -366,7 +366,7 @@ export default function Index() {
       <HeroCarousel />
 
 
-      <div className="container mx-auto px-4 py-12">
+      <div role="main" className="container mx-auto px-4 py-12">
         <header className="mb-10 text-center">
           <h1 className="text-3xl font-bold md:text-4xl">
             Printing Services in Nairobi, Kenya
