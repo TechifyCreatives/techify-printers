@@ -276,7 +276,7 @@ export function SmartSearch({
                       submittedRef.current = true;
                       logSearch({ query: trimmed, resultsCount: result?.products.length ?? 0, source: "search" });
                     }}
-                    className="font-semibold text-[#128C7E] underline"
+                    className="font-semibold text-[#0E7A6D] underline"
                   >
                     Ask us on WhatsApp
                   </a>{" "}

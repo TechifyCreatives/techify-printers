@@ -22,7 +22,7 @@ export const ThemeToggle = () => {
   };
 
   return (
-    <Button variant="ghost" size="icon" onClick={toggleTheme}>
+    <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle dark mode">
       {theme === "light" ? (
         <Moon className="h-5 w-5" />
       ) : (

@@ -97,19 +97,19 @@ export const Navbar = () => {
             <ThemeToggle />
 
             <Button variant="ghost" size="icon" asChild>
-              <Link to="/wishlist">
+              <Link to="/wishlist" aria-label="Wishlist">
                 <Heart className="h-5 w-5" />
               </Link>
             </Button>
 
             <Button variant="ghost" size="icon" asChild>
-              <Link to={user ? "/profile" : "/auth"}>
+              <Link to={user ? "/profile" : "/auth"} aria-label="Account">
                 <User className="h-5 w-5" />
               </Link>
             </Button>
 
             <Button variant="ghost" size="icon" className="relative" asChild>
-              <Link to="/cart">
+              <Link to="/cart" aria-label="Cart">
                 <ShoppingCart className="h-5 w-5" />
                 {cartItemsCount > 0 ? (
                   <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">
@@ -124,7 +124,7 @@ export const Navbar = () => {
             <ThemeToggle />
 
             <Button variant="ghost" size="icon" className="relative" asChild>
-              <Link to="/cart">
+              <Link to="/cart" aria-label="Cart">
                 <ShoppingCart className="h-5 w-5" />
                 {cartItemsCount > 0 ? (
                   <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">
