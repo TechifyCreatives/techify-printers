@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { SUPPORT_WHATSAPP_URL } from "@/lib/site";
 import { useState, useEffect, useCallback } from "react";
@@ -479,7 +480,7 @@ export default function ProductDetail() {
                           }`}
                       >
                         <img
-                          src={image}
+                          src={optimizedImage(image, 320)} onError={imageFallback(image)}
                           alt=""
                           className="w-full h-full object-contain"
                           loading="lazy"

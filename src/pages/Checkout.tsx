@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
@@ -1045,7 +1046,7 @@ export default function Checkout() {
                         >
                           {item.image ? (
                             <img
-                              src={item.image}
+                              src={optimizedImage(item.image, 320)} onError={imageFallback(item.image)}
                               alt={item.name}
                               className="h-12 w-12 object-cover rounded-md border shrink-0"
                             />

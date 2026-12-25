@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { useEffect, useState } from "react";
 import { format } from "date-fns";
 import { Calendar, DollarSign, Package } from "lucide-react";
@@ -242,7 +243,7 @@ export default function Orders() {
                           >
                             {item.products?.images && item.products.images.length > 0 && (
                               <img
-                                src={item.products.images[0]}
+                                src={optimizedImage(item.products.images[0], 320)} onError={imageFallback(item.products.images[0])}
                                 alt={item.products.name}
                                 className="w-16 h-16 object-cover rounded"
                               />
