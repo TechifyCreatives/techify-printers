@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage, optimizedSrcSet } from "@/lib/image";
 export interface PromoBannerProps {
   image: string;
   eyebrow?: string;
@@ -18,7 +19,7 @@ export const PromoBanner = ({ image, title }: PromoBannerProps) => {
     <section className="my-0.5 animate-fade-in md:my-1">
       <div className="relative overflow-hidden rounded-2xl bg-card shadow-lg">
         <img
-          src={image}
+          src={optimizedImage(image, 1280)} srcSet={optimizedSrcSet(image, [640, 960, 1280, 1920])} sizes="100vw" onError={imageFallback(image)}
           alt={title}
           width={1920}
           height={640}

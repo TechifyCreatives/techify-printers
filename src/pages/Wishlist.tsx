@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Navbar } from "@/components/Navbar";
@@ -113,7 +114,7 @@ export default function Wishlist() {
                     <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-t-lg bg-muted/40">
                       {product.images?.[0] ? (
                         <img
-                          src={product.images[0]}
+                          src={optimizedImage(product.images[0], 480)} onError={imageFallback(product.images[0])}
                           alt={product.name}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"

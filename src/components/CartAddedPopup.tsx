@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { CheckCircle2, X } from "lucide-react";
@@ -73,7 +74,7 @@ export const CartAddedPopup = () => {
       <div className="flex items-start gap-3 p-3">
         <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-muted">
           {added.image ? (
-            <img src={added.image} alt={added.name} className="h-full w-full object-cover" />
+            <img src={optimizedImage(added.image, 320)} onError={imageFallback(added.image)} alt={added.name} className="h-full w-full object-cover" />
           ) : null}
         </div>
 

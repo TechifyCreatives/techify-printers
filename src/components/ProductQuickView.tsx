@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -66,7 +67,7 @@ export const ProductQuickView = ({ product, open, onClose, onAddToCart }: Produc
             <div className="aspect-square bg-muted rounded-lg overflow-hidden">
               {images[selectedImage] ? (
                 <img
-                  src={images[selectedImage]}
+                  src={optimizedImage(images[selectedImage], 960)} onError={imageFallback(images[selectedImage])}
                   alt={product.name}
                   className="w-full h-full object-cover hover-scale"
                 />
@@ -86,7 +87,7 @@ export const ProductQuickView = ({ product, open, onClose, onAddToCart }: Produc
                       selectedImage === index ? 'border-primary' : 'border-transparent'
                     }`}
                   >
-                    <img src={image} alt={`${product.name} ${index + 1}`} className="w-full h-full object-cover" />
+                    <img src={optimizedImage(image, 320)} onError={imageFallback(image)} alt={`${product.name} ${index + 1}`} className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>

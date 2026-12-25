@@ -1,3 +1,4 @@
+import { imageFallback, optimizedImage } from "@/lib/image";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -62,7 +63,7 @@ export default function Cart() {
                         className="flex h-20 w-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white sm:h-24 sm:w-24"
                       >
                         {item.image ? (
-                          <img src={item.image} alt={item.name} className="h-full w-full object-contain p-1" />
+                          <img src={optimizedImage(item.image, 320)} onError={imageFallback(item.image)} alt={item.name} className="h-full w-full object-contain p-1" />
                         ) : (
                           <span className="text-2xl">💻</span>
                         )}
