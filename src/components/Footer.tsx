@@ -29,7 +29,15 @@ export function Footer() {
                 for Africa.
               </p>
               <p className="text-sm font-semibold text-primary">
-                A subsidiary of Techify Creatives Limited
+                A subsidiary of{" "}
+                <a
+                  href="https://www.techifycreatives.com/?utm_source=techifyprinters.co.ke&utm_medium=referral&utm_campaign=techify-group"
+                  target="_blank"
+                  rel="noopener"
+                  className="underline underline-offset-4 hover:text-foreground"
+                >
+                  Techify Creatives Limited
+                </a>
               </p>
             </div>
             <div className="flex space-x-4">
@@ -180,7 +188,27 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t mt-12 pt-8 text-center">
+        <div className="border-t mt-12 pt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+          <span className="font-semibold">Techify Group:</span>
+          <a
+            href="https://www.techifycreatives.com/?utm_source=techifyprinters.co.ke&utm_medium=referral&utm_campaign=techify-group"
+            target="_blank"
+            rel="noopener"
+            className="text-muted-foreground hover:text-primary hover:underline"
+          >
+            Techify Creatives (design, websites, marketing and IT)
+          </a>
+          <a
+            href="https://www.techifystore.africa/?utm_source=techifyprinters.co.ke&utm_medium=referral&utm_campaign=techify-group"
+            target="_blank"
+            rel="noopener"
+            className="text-muted-foreground hover:text-primary hover:underline"
+          >
+            Techify Store Africa (laptops, printers and accessories)
+          </a>
+        </div>
+
+        <div className="border-t mt-6 pt-8 text-center">
           <p className="text-muted-foreground">
             &copy; {new Date().getFullYear()} Techify Printers. All rights
             reserved.
