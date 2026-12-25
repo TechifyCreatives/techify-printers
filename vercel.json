@@ -1,4 +1,16 @@
 {
+  "images": {
+    "sizes": [320, 480, 640, 960, 1280, 1920],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "yrgsfsxwyarglcwfemmi.supabase.co",
+        "pathname": "/storage/v1/object/public/**"
+      }
+    ],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400
+  },
   "rewrites": [
     {
       "source": "/products/:id",
