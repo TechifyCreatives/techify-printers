@@ -366,6 +366,15 @@ export default function Index() {
 
 
       <div className="container mx-auto px-4 py-12">
+        <header className="mb-10 text-center">
+          <h1 className="text-3xl font-bold md:text-4xl">
+            Printing Services in Nairobi, Kenya
+          </h1>
+          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+            Business cards, flyers, banners, signage, branded apparel, stickers and vehicle
+            branding with fast turnaround. Pay with M-Pesa.
+          </p>
+        </header>
         <section className="mb-12">
           <div className="mb-6 flex items-center justify-between">
             <h2 className="text-3xl font-bold">Shop by Category</h2>
